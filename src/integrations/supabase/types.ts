@@ -14,16 +14,248 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      portfolio_assets: {
+        Row: {
+          aspect_ratio: string | null
+          created_at: string
+          display_order: number | null
+          id: string
+          image_url: string | null
+          label: string
+          project_id: string
+        }
+        Insert: {
+          aspect_ratio?: string | null
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          image_url?: string | null
+          label: string
+          project_id: string
+        }
+        Update: {
+          aspect_ratio?: string | null
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          image_url?: string | null
+          label?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_assets_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolio_projects: {
+        Row: {
+          category: string
+          client: string | null
+          created_at: string
+          description: string
+          display_order: number | null
+          full_description: string | null
+          id: string
+          is_published: boolean | null
+          services: string[] | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          year: string | null
+        }
+        Insert: {
+          category: string
+          client?: string | null
+          created_at?: string
+          description: string
+          display_order?: number | null
+          full_description?: string | null
+          id?: string
+          is_published?: boolean | null
+          services?: string[] | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          year?: string | null
+        }
+        Update: {
+          category?: string
+          client?: string | null
+          created_at?: string
+          description?: string
+          display_order?: number | null
+          full_description?: string | null
+          id?: string
+          is_published?: boolean | null
+          services?: string[] | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          year?: string | null
+        }
+        Relationships: []
+      }
+      resources: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          display_order: number | null
+          download_url: string | null
+          id: string
+          is_published: boolean | null
+          price: number | null
+          resource_type: string
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description: string
+          display_order?: number | null
+          download_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          price?: number | null
+          resource_type: string
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          display_order?: number | null
+          download_url?: string | null
+          id?: string
+          is_published?: boolean | null
+          price?: number | null
+          resource_type?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_images: {
+        Row: {
+          alt_text: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          label: string
+          location: string
+          updated_at: string
+        }
+        Insert: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          label: string
+          location: string
+          updated_at?: string
+        }
+        Update: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          label?: string
+          location?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      speaking_events: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_date: string
+          event_name: string
+          id: string
+          image_url: string | null
+          is_published: boolean | null
+          is_upcoming: boolean | null
+          location: string
+          registration_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_date: string
+          event_name: string
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          is_upcoming?: boolean | null
+          location: string
+          registration_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_date?: string
+          event_name?: string
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          is_upcoming?: boolean | null
+          location?: string
+          registration_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +382,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

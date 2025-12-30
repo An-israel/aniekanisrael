@@ -12,6 +12,12 @@ import Coaching from "./pages/Coaching";
 import Resources from "./pages/Resources";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminPortfolio from "./pages/admin/AdminPortfolio";
+import AdminSpeaking from "./pages/admin/AdminSpeaking";
+import AdminResources from "./pages/admin/AdminResources";
+import AdminImages from "./pages/admin/AdminImages";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +36,12 @@ const App = () => (
           <Route path="/coaching" element={<Coaching />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/portfolio" element={<AdminPortfolio />} />
+          <Route path="/admin/speaking" element={<AdminSpeaking />} />
+          <Route path="/admin/resources" element={<AdminResources />} />
+          <Route path="/admin/images" element={<AdminImages />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
