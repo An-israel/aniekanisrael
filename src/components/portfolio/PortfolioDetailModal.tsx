@@ -2,45 +2,61 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
+interface PortfolioAsset {
+  id: string;
+  label: string;
+  image_url: string | null;
+  aspect_ratio: string | null;
+  display_order: number | null;
+}
 
 interface PortfolioProject {
-  id: number;
+  id: string;
   title: string;
   category: string;
-  desc: string;
-  fullDescription?: string;
-  assets?: { label: string; aspectRatio?: 'square' | 'video' | 'portrait' }[];
-  client?: string;
-  year?: string;
-  services?: string[];
+  description: string;
+  full_description: string | null;
+  client: string | null;
+  year: string | null;
+  services: string[] | null;
+  thumbnail_url: string | null;
 }
 
 interface PortfolioDetailModalProps {
   project: PortfolioProject | null;
+  assets?: PortfolioAsset[];
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDetailModalProps) {
+export function PortfolioDetailModal({ project, assets = [], isOpen, onClose }: PortfolioDetailModalProps) {
   const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
+
+  // Reset asset index when modal opens or project changes
+  useEffect(() => {
+    setCurrentAssetIndex(0);
+  }, [project?.id]);
 
   if (!project) return null;
 
-  const assets = project.assets || [
-    { label: 'Main Design', aspectRatio: 'video' as const },
-    { label: 'Logo Variations', aspectRatio: 'square' as const },
-    { label: 'Brand Guidelines', aspectRatio: 'video' as const },
-    { label: 'Application Mockup', aspectRatio: 'video' as const },
-  ];
+  // Use provided assets or create default from thumbnail
+  const displayAssets = assets.length > 0 
+    ? assets 
+    : project.thumbnail_url 
+      ? [{ id: 'thumbnail', label: 'Main Image', image_url: project.thumbnail_url, aspect_ratio: 'video', display_order: 0 }]
+      : [{ id: 'placeholder', label: 'Main Design', image_url: null, aspect_ratio: 'video', display_order: 0 }];
 
   const nextAsset = () => {
-    setCurrentAssetIndex((prev) => (prev + 1) % assets.length);
+    setCurrentAssetIndex((prev) => (prev + 1) % displayAssets.length);
   };
 
   const prevAsset = () => {
-    setCurrentAssetIndex((prev) => (prev - 1 + assets.length) % assets.length);
+    setCurrentAssetIndex((prev) => (prev - 1 + displayAssets.length) % displayAssets.length);
   };
+
+  const currentAsset = displayAssets[currentAssetIndex];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -58,14 +74,24 @@ export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDeta
           <div className="relative bg-muted/30 p-6 lg:p-8">
             {/* Main Image */}
             <div className="relative mb-4">
-              <ImagePlaceholder
-                label={`Add ${assets[currentAssetIndex].label}`}
-                aspectRatio={assets[currentAssetIndex].aspectRatio || 'video'}
-                className="rounded-xl"
-              />
+              {currentAsset?.image_url ? (
+                <div className="aspect-video rounded-xl overflow-hidden">
+                  <img 
+                    src={currentAsset.image_url} 
+                    alt={currentAsset.label} 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <ImagePlaceholder
+                  label={`Add ${currentAsset?.label || 'Image'}`}
+                  aspectRatio="video"
+                  className="rounded-xl"
+                />
+              )}
               
               {/* Navigation Arrows */}
-              {assets.length > 1 && (
+              {displayAssets.length > 1 && (
                 <>
                   <button
                     onClick={prevAsset}
@@ -84,11 +110,11 @@ export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDeta
             </div>
 
             {/* Thumbnail Strip */}
-            {assets.length > 1 && (
+            {displayAssets.length > 1 && (
               <div className="flex gap-2 overflow-x-auto pb-2">
-                {assets.map((asset, index) => (
+                {displayAssets.map((asset, index) => (
                   <button
-                    key={index}
+                    key={asset.id}
                     onClick={() => setCurrentAssetIndex(index)}
                     className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                       index === currentAssetIndex
@@ -96,11 +122,19 @@ export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDeta
                         : 'border-border hover:border-primary/50'
                     }`}
                   >
-                    <ImagePlaceholder
-                      label=""
-                      aspectRatio="square"
-                      className="w-full h-full rounded-none border-0"
-                    />
+                    {asset.image_url ? (
+                      <img 
+                        src={asset.image_url} 
+                        alt={asset.label} 
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <ImagePlaceholder
+                        label=""
+                        aspectRatio="square"
+                        className="w-full h-full rounded-none border-0"
+                      />
+                    )}
                   </button>
                 ))}
               </div>
@@ -108,7 +142,7 @@ export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDeta
 
             {/* Asset Counter */}
             <p className="text-center text-sm text-muted-foreground mt-4">
-              {currentAssetIndex + 1} of {assets.length} assets
+              {currentAssetIndex + 1} of {displayAssets.length} assets
             </p>
           </div>
 
@@ -122,57 +156,66 @@ export function PortfolioDetailModal({ project, isOpen, onClose }: PortfolioDeta
                 {project.title}
               </DialogTitle>
               <DialogDescription className="text-muted-foreground mt-2">
-                {project.desc}
+                {project.description}
               </DialogDescription>
             </DialogHeader>
 
             {/* Project Info */}
             <div className="space-y-6 flex-1">
               {/* Full Description */}
-              <div>
-                <h4 className="text-sm font-semibold text-foreground mb-2">About This Project</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {project.fullDescription || 
-                    "This project showcases a comprehensive design approach, combining strategic thinking with creative execution. Every element was carefully crafted to communicate the brand's unique value proposition and connect with its target audience."}
-                </p>
-              </div>
+              {project.full_description && (
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground mb-2">About This Project</h4>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {project.full_description}
+                  </p>
+                </div>
+              )}
 
               {/* Project Meta */}
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Client</h4>
-                  <p className="text-foreground font-medium">{project.client || '[Client Name]'}</p>
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Year</h4>
-                  <p className="text-foreground font-medium">{project.year || '2024'}</p>
-                </div>
+                {project.client && (
+                  <div>
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Client</h4>
+                    <p className="text-foreground font-medium">{project.client}</p>
+                  </div>
+                )}
+                {project.year && (
+                  <div>
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Year</h4>
+                    <p className="text-foreground font-medium">{project.year}</p>
+                  </div>
+                )}
               </div>
 
               {/* Services Provided */}
-              <div>
-                <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Services</h4>
-                <div className="flex flex-wrap gap-2">
-                  {(project.services || ['Brand Strategy', 'Visual Identity', 'Design System']).map((service, index) => (
-                    <Badge key={index} variant="outline" className="text-xs">
-                      {service}
-                    </Badge>
-                  ))}
+              {project.services && project.services.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Services</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {project.services.map((service, index) => (
+                      <Badge key={index} variant="outline" className="text-xs">
+                        {service}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Assets List */}
-              <div>
-                <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Deliverables</h4>
-                <ul className="space-y-1">
-                  {assets.map((asset, index) => (
-                    <li key={index} className="text-sm text-muted-foreground flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      {asset.label}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {displayAssets.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Deliverables</h4>
+                  <ul className="space-y-1">
+                    {displayAssets.map((asset) => (
+                      <li key={asset.id} className="text-sm text-muted-foreground flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        {asset.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* CTA */}
