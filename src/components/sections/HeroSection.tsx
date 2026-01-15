@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Eye } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
+import { useSiteImage } from '@/hooks/useSiteImage';
 
 export function HeroSection() {
+  const { image: heroImage, isLoading } = useSiteImage('hero');
+
   return (
     <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
       {/* Background Pattern */}
@@ -20,11 +23,19 @@ export function HeroSection() {
           <AnimatedSection animation="slide-right" className="order-2 lg:order-1">
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl blur-2xl" />
-              <ImagePlaceholder
-                label="Upload Your Professional Photo Here"
-                aspectRatio="portrait"
-                className="relative w-full max-w-md mx-auto lg:mx-0"
-              />
+              {heroImage?.image_url ? (
+                <img
+                  src={heroImage.image_url}
+                  alt={heroImage.alt_text || 'Aniekan Israel'}
+                  className="relative w-full max-w-md mx-auto lg:mx-0 rounded-2xl shadow-2xl object-cover aspect-[3/4]"
+                />
+              ) : (
+                <ImagePlaceholder
+                  label="Upload Your Professional Photo Here"
+                  aspectRatio="portrait"
+                  className="relative w-full max-w-md mx-auto lg:mx-0"
+                />
+              )}
               {/* Floating Badge */}
               <div className="absolute -bottom-4 -right-4 bg-accent text-accent-foreground px-4 py-2 rounded-xl font-semibold shadow-lg animate-bounce-subtle">
                 🇳🇬 Nigeria

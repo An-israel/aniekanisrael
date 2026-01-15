@@ -1,7 +1,13 @@
 import { Layout } from '@/components/layout/Layout';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Calendar, Mail, Send, Instagram, Twitter, Linkedin, Youtube } from 'lucide-react';
+import { Calendar, Mail, Send, Instagram, Linkedin, Youtube } from 'lucide-react';
+
+const TikTokIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+  </svg>
+);
 
 const Contact = () => (
   <Layout>
@@ -12,7 +18,6 @@ const Contact = () => (
         </AnimatedSection>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* Schedule */}
           <AnimatedSection delay={100}>
             <div className="bg-card rounded-2xl p-6 border border-border text-center hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl">
               <Calendar className="w-12 h-12 text-primary mx-auto mb-4" />
@@ -22,7 +27,6 @@ const Contact = () => (
             </div>
           </AnimatedSection>
 
-          {/* Email Form */}
           <AnimatedSection delay={200}>
             <div className="bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl">
               <Mail className="w-12 h-12 text-primary mx-auto mb-4" />
@@ -38,7 +42,6 @@ const Contact = () => (
             </div>
           </AnimatedSection>
 
-          {/* Newsletter */}
           <AnimatedSection delay={300}>
             <div className="bg-card rounded-2xl p-6 border border-border text-center hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl">
               <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
@@ -52,14 +55,31 @@ const Contact = () => (
           </AnimatedSection>
         </div>
 
-        {/* Social */}
-        <AnimatedSection delay={400}>
-          <div className="flex justify-center gap-4 mt-12">
-            {[Instagram, Twitter, Linkedin, Youtube].map((Icon, i) => (
-              <a key={i} href="#" className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
-                <Icon className="w-6 h-6" />
+        <AnimatedSection delay={350}>
+          <div className="text-center mt-8">
+            <p className="text-muted-foreground">
+              Or email me directly at{' '}
+              <a href="mailto:aniekaneazy@gmail.com" className="text-primary font-semibold hover:underline">
+                aniekaneazy@gmail.com
               </a>
-            ))}
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection delay={400}>
+          <div className="flex justify-center gap-4 mt-8">
+            <a href="https://www.instagram.com/creativeeazy/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
+              <Instagram className="w-6 h-6" />
+            </a>
+            <a href="https://tiktok.com/creativeeazy_" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
+              <TikTokIcon />
+            </a>
+            <a href="https://www.linkedin.com/in/aniekan-israel/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
+              <Linkedin className="w-6 h-6" />
+            </a>
+            <a href="https://youtube.com/creativeeazy" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110">
+              <Youtube className="w-6 h-6" />
+            </a>
           </div>
         </AnimatedSection>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { User, Session } from '@supabase/supabase-js';
 
@@ -8,7 +8,9 @@ export function useAdmin() {
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [hasCheckedAuth, setHasCheckedAuth] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -17,12 +19,18 @@ export function useAdmin() {
         setUser(session?.user ?? null);
         
         if (session?.user) {
+          // Use setTimeout to avoid race conditions with Supabase auth
           setTimeout(() => {
             checkAdminRole(session.user.id);
           }, 0);
         } else {
           setIsAdmin(false);
           setIsLoading(false);
+          setHasCheckedAuth(true);
+          // Redirect to login if not on login page
+          if (location.pathname !== '/admin/login') {
+            navigate('/admin/login');
+          }
         }
       }
     );
@@ -35,24 +43,47 @@ export function useAdmin() {
         checkAdminRole(session.user.id);
       } else {
         setIsLoading(false);
+        setHasCheckedAuth(true);
+        // Redirect to login if not on login page
+        if (location.pathname !== '/admin/login') {
+          navigate('/admin/login');
+        }
       }
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [navigate, location.pathname]);
 
   const checkAdminRole = async (userId: string) => {
-    const { data: roles } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId)
-      .eq('role', 'admin');
+    try {
+      const { data: roles, error } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .eq('role', 'admin');
 
-    const hasAdminRole = roles && roles.length > 0;
-    setIsAdmin(hasAdminRole);
-    setIsLoading(false);
+      if (error) {
+        console.error('Error checking admin role:', error);
+        setIsAdmin(false);
+        setIsLoading(false);
+        setHasCheckedAuth(true);
+        navigate('/admin/login');
+        return;
+      }
 
-    if (!hasAdminRole) {
+      const hasAdminRole = roles && roles.length > 0;
+      setIsAdmin(hasAdminRole);
+      setIsLoading(false);
+      setHasCheckedAuth(true);
+
+      if (!hasAdminRole && location.pathname !== '/admin/login') {
+        navigate('/admin/login');
+      }
+    } catch (err) {
+      console.error('Error in checkAdminRole:', err);
+      setIsAdmin(false);
+      setIsLoading(false);
+      setHasCheckedAuth(true);
       navigate('/admin/login');
     }
   };
@@ -62,5 +93,5 @@ export function useAdmin() {
     navigate('/admin/login');
   };
 
-  return { user, session, isAdmin, isLoading, signOut };
+  return { user, session, isAdmin, isLoading, hasCheckedAuth, signOut };
 }

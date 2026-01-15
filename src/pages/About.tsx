@@ -3,12 +3,13 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Award, Users, Mic, Heart, Target, Zap } from 'lucide-react';
+import { useSiteImage } from '@/hooks/useSiteImage';
 
 const milestones = [
   { year: '2019', title: 'Started Design Journey', description: 'Began learning graphic design with just a laptop and passion.' },
   { year: '2021', title: 'First Speaking Engagement', description: 'Spoke at my first youth conference on personal development.' },
   { year: '2023', title: 'Launched Coaching Practice', description: 'Started helping young Nigerians transform their mindset.' },
-  { year: '2024', title: '50+ Speaking Events', description: 'Reached thousands of young people across Nigeria.' },
+  { year: '2024', title: '20+ Speaking Events', description: 'Reached thousands of young people across Nigeria.' },
 ];
 
 const values = [
@@ -18,6 +19,8 @@ const values = [
 ];
 
 const About = () => {
+  const { image: aboutMainImage } = useSiteImage('about-main');
+
   return (
     <Layout>
       {/* Hero */}
@@ -38,7 +41,15 @@ const About = () => {
               </div>
             </AnimatedSection>
             <AnimatedSection animation="slide-left" delay={200}>
-              <ImagePlaceholder label="Upload Your Full Story Photo" aspectRatio="square" />
+              {aboutMainImage?.image_url ? (
+                <img
+                  src={aboutMainImage.image_url}
+                  alt={aboutMainImage.alt_text || 'Aniekan Israel'}
+                  className="w-full rounded-2xl shadow-xl object-cover aspect-square"
+                />
+              ) : (
+                <ImagePlaceholder label="Upload Your Full Story Photo" aspectRatio="square" />
+              )}
             </AnimatedSection>
           </div>
         </div>
