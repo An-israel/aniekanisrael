@@ -9,7 +9,8 @@ import {
   Image, 
   LogOut,
   Menu,
-  X
+  X,
+  MessageSquare
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,7 @@ const navItems = [
   { path: '/admin/speaking', label: 'Speaking Events', icon: Mic2 },
   { path: '/admin/resources', label: 'Resources', icon: BookOpen },
   { path: '/admin/images', label: 'Site Images', icon: Image },
+  { path: '/admin/messages', label: 'Messages', icon: MessageSquare },
 ];
 
 export function AdminLayout({ children }: AdminLayoutProps) {
