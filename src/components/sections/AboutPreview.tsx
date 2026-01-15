@@ -3,14 +3,17 @@ import { ArrowRight, Award, Users, Mic } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
+import { useSiteImage } from '@/hooks/useSiteImage';
 
 const stats = [
-  { icon: Mic, value: '50+', label: 'Speaking Events' },
+  { icon: Mic, value: '20+', label: 'Speaking Events' },
   { icon: Users, value: '1000+', label: 'Lives Impacted' },
   { icon: Award, value: '5+', label: 'Years Experience' },
 ];
 
 export function AboutPreview() {
+  const { image: aboutImage } = useSiteImage('about-secondary');
+
   return (
     <section className="section-padding bg-card relative overflow-hidden">
       {/* Background accent */}
@@ -80,11 +83,19 @@ export function AboutPreview() {
           <AnimatedSection animation="slide-left" delay={200}>
             <div className="relative">
               <div className="absolute -inset-6 bg-accent/20 rounded-3xl -rotate-3" />
-              <ImagePlaceholder
-                label="Upload Another Photo of You"
-                aspectRatio="square"
-                className="relative rotate-3 hover:rotate-0 transition-transform duration-500"
-              />
+              {aboutImage?.image_url ? (
+                <img
+                  src={aboutImage.image_url}
+                  alt={aboutImage.alt_text || 'Aniekan Israel'}
+                  className="relative w-full rounded-2xl shadow-xl object-cover aspect-square rotate-3 hover:rotate-0 transition-transform duration-500"
+                />
+              ) : (
+                <ImagePlaceholder
+                  label="Upload Another Photo of You"
+                  aspectRatio="square"
+                  className="relative rotate-3 hover:rotate-0 transition-transform duration-500"
+                />
+              )}
             </div>
           </AnimatedSection>
         </div>

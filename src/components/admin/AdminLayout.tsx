@@ -27,14 +27,26 @@ const navItems = [
 ];
 
 export function AdminLayout({ children }: AdminLayoutProps) {
-  const { user, isLoading, signOut } = useAdmin();
+  const { user, isLoading, isAdmin, hasCheckedAuth, signOut } = useAdmin();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  if (isLoading) {
+  // Show loading while checking authentication
+  if (isLoading || !hasCheckedAuth) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  // If not admin after checking, don't render admin content (redirect happens in hook)
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-muted-foreground">Access denied. Redirecting to login...</p>
+        </div>
       </div>
     );
   }
