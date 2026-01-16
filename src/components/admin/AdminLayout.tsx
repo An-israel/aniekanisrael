@@ -10,7 +10,8 @@ import {
   LogOut,
   Menu,
   X,
-  MessageSquare
+  MessageSquare,
+  GraduationCap
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -23,6 +24,7 @@ const navItems = [
   { path: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/admin/portfolio', label: 'Portfolio', icon: Briefcase },
   { path: '/admin/speaking', label: 'Speaking Events', icon: Mic2 },
+  { path: '/admin/coaching', label: 'Coaching Products', icon: GraduationCap },
   { path: '/admin/resources', label: 'Resources', icon: BookOpen },
   { path: '/admin/images', label: 'Site Images', icon: Image },
   { path: '/admin/messages', label: 'Messages', icon: MessageSquare },

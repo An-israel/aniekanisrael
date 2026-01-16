@@ -79,26 +79,39 @@ const Speaking = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 {upcomingEvents.map((e, i) => (
                   <AnimatedSection key={e.id} delay={i * 100}>
-                    <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 hover:shadow-lg transition-all">
-                      <div className="flex gap-2 text-sm text-muted-foreground mb-2">
-                        <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{formatDate(e.event_date)}</span>
-                        <span className="flex items-center gap-1"><MapPin className="w-4 h-4" />{e.location}</span>
-                      </div>
-                      <h4 className="text-xl font-heading font-bold mb-1">{e.title}</h4>
-                      <p className="text-sm text-muted-foreground mb-1">{e.event_name}</p>
-                      {e.description && <p className="text-muted-foreground text-sm mb-4">{e.description}</p>}
-                      {e.registration_url ? (
-                        <a 
-                          href={e.registration_url} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="btn-accent text-sm py-2 px-4 inline-flex items-center gap-2"
-                        >
-                          Register Now <ExternalLink className="w-3 h-3" />
-                        </a>
+                    <div className="bg-primary/5 border border-primary/20 rounded-2xl overflow-hidden hover:shadow-lg transition-all">
+                      {/* Event Image */}
+                      {e.image_url ? (
+                        <div className="aspect-video">
+                          <img src={e.image_url} alt={e.title} className="w-full h-full object-cover" />
+                        </div>
                       ) : (
-                        <button className="btn-accent text-sm py-2 px-4">Register Now</button>
+                        <div className="aspect-video">
+                          <ImagePlaceholder label="Event Photo" aspectRatio="video" className="h-full rounded-none" />
+                        </div>
                       )}
+                      
+                      <div className="p-6">
+                        <div className="flex gap-2 text-sm text-muted-foreground mb-2">
+                          <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{formatDate(e.event_date)}</span>
+                          <span className="flex items-center gap-1"><MapPin className="w-4 h-4" />{e.location}</span>
+                        </div>
+                        <h4 className="text-xl font-heading font-bold mb-1">{e.title}</h4>
+                        <p className="text-sm text-muted-foreground mb-1">{e.event_name}</p>
+                        {e.description && <p className="text-muted-foreground text-sm mb-4">{e.description}</p>}
+                        {e.registration_url ? (
+                          <a 
+                            href={e.registration_url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="btn-accent text-sm py-2 px-4 inline-flex items-center gap-2"
+                          >
+                            Register Now <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : (
+                          <button className="btn-accent text-sm py-2 px-4">Register Now</button>
+                        )}
+                      </div>
                     </div>
                   </AnimatedSection>
                 ))}

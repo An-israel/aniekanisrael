@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      coaching_products: {
+        Row: {
+          booking_url: string | null
+          created_at: string
+          description: string
+          display_order: number | null
+          duration: string | null
+          id: string
+          is_published: boolean
+          price: number
+          product_type: string
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          booking_url?: string | null
+          created_at?: string
+          description: string
+          display_order?: number | null
+          duration?: string | null
+          id?: string
+          is_published?: boolean
+          price: number
+          product_type: string
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          booking_url?: string | null
+          created_at?: string
+          description?: string
+          display_order?: number | null
+          duration?: string | null
+          id?: string
+          is_published?: boolean
+          price?: number
+          product_type?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           created_at: string
