@@ -52,7 +52,7 @@ function PaystackButton({
     reference: `coaching_${product.id}_${Date.now()}`,
     email,
     amount: product.price * 100, // Paystack expects amount in kobo
-    publicKey: 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', // Will be replaced with actual key
+    publicKey: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY || '',
     currency: 'NGN',
   };
 
