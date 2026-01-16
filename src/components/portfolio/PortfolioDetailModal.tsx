@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 
 interface PortfolioAsset {
   id: string;
@@ -32,12 +32,14 @@ interface PortfolioDetailModalProps {
 }
 
 export function PortfolioDetailModal({ project, assets = [], isOpen, onClose }: PortfolioDetailModalProps) {
-  const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Reset asset index when modal opens or project changes
+  // Reset scroll position when modal opens or project changes
   useEffect(() => {
-    setCurrentAssetIndex(0);
-  }, [project?.id]);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [project?.id, isOpen]);
 
   if (!project) return null;
 
@@ -46,186 +48,119 @@ export function PortfolioDetailModal({ project, assets = [], isOpen, onClose }: 
     ? assets 
     : project.thumbnail_url 
       ? [{ id: 'thumbnail', label: 'Main Image', image_url: project.thumbnail_url, aspect_ratio: 'video', display_order: 0 }]
-      : [{ id: 'placeholder', label: 'Main Design', image_url: null, aspect_ratio: 'video', display_order: 0 }];
-
-  const nextAsset = () => {
-    setCurrentAssetIndex((prev) => (prev + 1) % displayAssets.length);
-  };
-
-  const prevAsset = () => {
-    setCurrentAssetIndex((prev) => (prev - 1 + displayAssets.length) % displayAssets.length);
-  };
-
-  const currentAsset = displayAssets[currentAssetIndex];
+      : [];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-background border-border p-0">
+      <DialogContent 
+        ref={scrollRef}
+        className="max-w-4xl max-h-[95vh] overflow-y-auto bg-background border-border p-0"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-50 p-2 rounded-full bg-muted hover:bg-muted/80 transition-colors"
+          className="fixed right-4 top-4 z-50 p-2 rounded-full bg-background/90 hover:bg-muted transition-colors shadow-lg border border-border"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="grid lg:grid-cols-2 gap-0">
-          {/* Left: Image Gallery */}
-          <div className="relative bg-muted/30 p-6 lg:p-8">
-            {/* Main Image */}
-            <div className="relative mb-4">
-              {currentAsset?.image_url ? (
-                <div className="aspect-video rounded-xl overflow-hidden">
-                  <img 
-                    src={currentAsset.image_url} 
-                    alt={currentAsset.label} 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ) : (
-                <ImagePlaceholder
-                  label={`Add ${currentAsset?.label || 'Image'}`}
-                  aspectRatio="video"
-                  className="rounded-xl"
-                />
-              )}
-              
-              {/* Navigation Arrows */}
-              {displayAssets.length > 1 && (
-                <>
-                  <button
-                    onClick={prevAsset}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 hover:bg-background transition-colors shadow-lg"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    onClick={nextAsset}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 hover:bg-background transition-colors shadow-lg"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Thumbnail Strip */}
-            {displayAssets.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto pb-2">
-                {displayAssets.map((asset, index) => (
-                  <button
-                    key={asset.id}
-                    onClick={() => setCurrentAssetIndex(index)}
-                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                      index === currentAssetIndex
-                        ? 'border-primary ring-2 ring-primary/30'
-                        : 'border-border hover:border-primary/50'
-                    }`}
-                  >
-                    {asset.image_url ? (
-                      <img 
-                        src={asset.image_url} 
-                        alt={asset.label} 
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <ImagePlaceholder
-                        label=""
-                        aspectRatio="square"
-                        className="w-full h-full rounded-none border-0"
-                      />
-                    )}
-                  </button>
-                ))}
+        {/* Behance-style Scrollable Layout */}
+        <div className="w-full">
+          {/* Header Section */}
+          <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border px-6 py-4">
+            <DialogHeader className="text-left">
+              <div className="flex items-center gap-3 mb-2">
+                <Badge className="bg-primary/10 text-primary hover:bg-primary/20">
+                  {project.category}
+                </Badge>
+                {project.year && (
+                  <span className="text-sm text-muted-foreground">{project.year}</span>
+                )}
               </div>
-            )}
-
-            {/* Asset Counter */}
-            <p className="text-center text-sm text-muted-foreground mt-4">
-              {currentAssetIndex + 1} of {displayAssets.length} assets
-            </p>
-          </div>
-
-          {/* Right: Project Details */}
-          <div className="p-6 lg:p-8 flex flex-col">
-            <DialogHeader className="text-left mb-6">
-              <Badge className="w-fit mb-3 bg-primary/10 text-primary hover:bg-primary/20">
-                {project.category}
-              </Badge>
               <DialogTitle className="text-2xl lg:text-3xl font-heading font-bold text-foreground">
                 {project.title}
               </DialogTitle>
-              <DialogDescription className="text-muted-foreground mt-2">
+              <DialogDescription className="text-muted-foreground mt-1">
                 {project.description}
               </DialogDescription>
             </DialogHeader>
+          </div>
 
-            {/* Project Info */}
-            <div className="space-y-6 flex-1">
-              {/* Full Description */}
-              {project.full_description && (
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">About This Project</h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {project.full_description}
-                  </p>
-                </div>
-              )}
-
-              {/* Project Meta */}
-              <div className="grid grid-cols-2 gap-4">
+          {/* Project Meta */}
+          {(project.client || project.services) && (
+            <div className="px-6 py-4 border-b border-border bg-muted/30">
+              <div className="flex flex-wrap gap-6">
                 {project.client && (
                   <div>
                     <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Client</h4>
                     <p className="text-foreground font-medium">{project.client}</p>
                   </div>
                 )}
-                {project.year && (
+                {project.services && project.services.length > 0 && (
                   <div>
-                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Year</h4>
-                    <p className="text-foreground font-medium">{project.year}</p>
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Services</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {project.services.map((service, index) => (
+                        <Badge key={index} variant="outline" className="text-xs">
+                          {service}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
-
-              {/* Services Provided */}
-              {project.services && project.services.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Services</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.services.map((service, index) => (
-                      <Badge key={index} variant="outline" className="text-xs">
-                        {service}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Assets List */}
-              {displayAssets.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Deliverables</h4>
-                  <ul className="space-y-1">
-                    {displayAssets.map((asset) => (
-                      <li key={asset.id} className="text-sm text-muted-foreground flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        {asset.label}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
+          )}
 
-            {/* CTA */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-sm text-muted-foreground mb-3">
+          {/* Full Description */}
+          {project.full_description && (
+            <div className="px-6 py-6 border-b border-border">
+              <p className="text-muted-foreground leading-relaxed max-w-3xl">
+                {project.full_description}
+              </p>
+            </div>
+          )}
+
+          {/* Scrollable Images - Behance Style */}
+          <div className="px-6 py-6 space-y-6">
+            {displayAssets.length > 0 ? (
+              displayAssets.map((asset) => (
+                <div key={asset.id} className="w-full">
+                  {asset.image_url ? (
+                    <img 
+                      src={asset.image_url} 
+                      alt={project.title}
+                      className="w-full h-auto rounded-lg shadow-sm"
+                    />
+                  ) : (
+                    <ImagePlaceholder
+                      label="Project Image"
+                      aspectRatio="video"
+                      className="rounded-lg"
+                    />
+                  )}
+                </div>
+              ))
+            ) : (
+              <div className="text-center py-12">
+                <ImagePlaceholder
+                  label="Add project images in admin"
+                  aspectRatio="video"
+                  className="rounded-lg max-w-2xl mx-auto"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* CTA Footer */}
+          <div className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t border-border px-6 py-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-muted-foreground">
                 Interested in a similar project?
               </p>
               <a
                 href="/contact"
-                className="btn-primary inline-flex items-center justify-center w-full"
+                className="btn-primary inline-flex items-center justify-center"
               >
                 Let's Work Together
               </a>

@@ -17,6 +17,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminPortfolio from "./pages/admin/AdminPortfolio";
 import AdminSpeaking from "./pages/admin/AdminSpeaking";
 import AdminResources from "./pages/admin/AdminResources";
+import AdminCoaching from "./pages/admin/AdminCoaching";
 import AdminImages from "./pages/admin/AdminImages";
 import AdminMessages from "./pages/admin/AdminMessages";
 
@@ -42,6 +43,7 @@ const App = () => (
           <Route path="/admin/portfolio" element={<AdminPortfolio />} />
           <Route path="/admin/speaking" element={<AdminSpeaking />} />
           <Route path="/admin/resources" element={<AdminResources />} />
+          <Route path="/admin/coaching" element={<AdminCoaching />} />
           <Route path="/admin/images" element={<AdminImages />} />
           <Route path="/admin/messages" element={<AdminMessages />} />
           <Route path="*" element={<NotFound />} />
