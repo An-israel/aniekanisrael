@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Linkedin, Youtube, Mail } from 'lucide-react';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
 
 const quickLinks = [
   { label: 'Home', path: '/' },
@@ -16,6 +17,15 @@ const TikTokIcon = () => (
 );
 
 export function Footer() {
+  const content = useSiteContentBatch(
+    ['footer_tagline', 'footer_quote', 'footer_copyright', 'footer_motto'],
+    {
+      footer_tagline: 'Helping young Nigerians transform their mindset, build profitable skills, and create lives they don\'t need to escape from.',
+      footer_quote: 'Built with purpose. Designed for impact.',
+      footer_copyright: `© ${new Date().getFullYear()} Aniekan Israel. All Rights Reserved.`,
+      footer_motto: 'Massive Thoughts. Massive Action.'
+    }
+  );
   return (
     <footer className="bg-card border-t border-border">
       <div className="section-container py-12 md:py-16">
@@ -26,11 +36,10 @@ export function Footer() {
               ANIEKAN<span className="text-primary">.</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              Helping young Nigerians transform their mindset, build profitable skills, 
-              and create lives they don't need to escape from.
+              {content.footer_tagline}
             </p>
             <p className="text-sm text-muted-foreground italic">
-              "Built with purpose. Designed for impact."
+              "{content.footer_quote}"
             </p>
           </div>
 
@@ -79,10 +88,10 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Aniekan Israel. All Rights Reserved.
+            {content.footer_copyright}
           </p>
           <p className="text-sm text-muted-foreground">
-            Massive Thoughts. Massive Action.
+            {content.footer_motto}
           </p>
         </div>
       </div>
