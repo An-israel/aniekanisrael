@@ -1,8 +1,21 @@
 import { Link } from 'react-router-dom';
 import { Calendar, Mail, ArrowRight } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
 
 export function CTASection() {
+  const content = useSiteContentBatch([
+    'cta_title',
+    'cta_description',
+    'cta_button_primary',
+    'cta_button_secondary',
+  ], {
+    cta_title: 'Ready to Transform Your Life?',
+    cta_description: 'Whether you need coaching, design services, or a powerful speaker for your event—let\'s create something extraordinary together.',
+    cta_button_primary: 'Schedule a Call',
+    cta_button_secondary: 'Send a Message',
+  });
+
   return (
     <section className="section-padding relative overflow-hidden">
       {/* Background */}
@@ -17,10 +30,10 @@ export function CTASection() {
         <AnimatedSection>
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-primary-foreground mb-6">
-              Ready to Transform Your Life?
+              {content.cta_title}
             </h2>
             <p className="text-lg text-primary-foreground/80 mb-10 leading-relaxed">
-              Whether you need coaching, design services, or a powerful speaker for your event—let's create something extraordinary together.
+              {content.cta_description}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -29,7 +42,7 @@ export function CTASection() {
                 className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/30 group"
               >
                 <Calendar className="w-5 h-5" />
-                Schedule a Call
+                {content.cta_button_primary}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -37,7 +50,7 @@ export function CTASection() {
                 className="inline-flex items-center justify-center gap-2 bg-primary-foreground/10 text-primary-foreground border-2 border-primary-foreground/30 px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:bg-primary-foreground/20 hover:scale-105 group"
               >
                 <Mail className="w-5 h-5" />
-                Send a Message
+                {content.cta_button_secondary}
               </Link>
             </div>
           </div>

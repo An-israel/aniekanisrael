@@ -4,6 +4,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { useSiteImage } from '@/hooks/useSiteImage';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
 
 const stats = [
   { icon: Mic, value: '20+', label: 'Speaking Events' },
@@ -13,6 +14,20 @@ const stats = [
 
 export function AboutPreview() {
   const { image: aboutImage } = useSiteImage('about-secondary');
+  
+  const content = useSiteContentBatch([
+    'about_subtitle',
+    'about_title',
+    'about_paragraph_1',
+    'about_paragraph_2',
+    'about_cta',
+  ], {
+    about_subtitle: 'About Me',
+    about_title: 'Who Is Aniekan?',
+    about_paragraph_1: 'I\'m Aniekan Israel—a Nigerian creative professional on a mission to help young people break free from mediocrity.',
+    about_paragraph_2: 'Today, I combine my expertise in graphic design, personal development, and strategic thinking to coach ambitious young Nigerians who want more from life.',
+    about_cta: 'Read My Full Story',
+  });
 
   return (
     <section className="section-padding bg-card relative overflow-hidden">
@@ -25,8 +40,8 @@ export function AboutPreview() {
           <div>
             <AnimatedSection>
               <SectionHeader
-                subtitle="About Me"
-                title="Who Is Aniekan?"
+                subtitle={content.about_subtitle}
+                title={content.about_title}
                 align="left"
                 className="mb-8"
               />
@@ -34,19 +49,13 @@ export function AboutPreview() {
 
             <AnimatedSection delay={100}>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                I'm Aniekan Israel—a Nigerian creative professional on a mission to help 
-                young people break free from mediocrity. My journey started from humble 
-                beginnings, learning design from a small laptop, grinding through challenges, 
-                and discovering that <strong className="text-foreground">mindset is everything</strong>.
+                {content.about_paragraph_1}
               </p>
             </AnimatedSection>
 
             <AnimatedSection delay={200}>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Today, I combine my expertise in graphic design, personal development, 
-                and strategic thinking to coach ambitious young Nigerians who want more 
-                from life. My philosophy? <span className="text-primary font-semibold">"Massive Thoughts, 
-                Massive Action"</span>—dream big, then back it up with relentless execution.
+                {content.about_paragraph_2}
               </p>
             </AnimatedSection>
 
@@ -55,7 +64,7 @@ export function AboutPreview() {
                 to="/about"
                 className="inline-flex items-center gap-2 text-primary font-semibold hover:text-accent transition-colors group"
               >
-                Read My Full Story
+                {content.about_cta}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </AnimatedSection>
@@ -63,7 +72,7 @@ export function AboutPreview() {
             {/* Stats */}
             <AnimatedSection delay={400}>
               <div className="grid grid-cols-3 gap-4 mt-10">
-                {stats.map((stat, index) => (
+                {stats.map((stat) => (
                   <div
                     key={stat.label}
                     className="text-center p-4 rounded-xl bg-background border border-border"
