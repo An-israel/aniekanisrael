@@ -2,6 +2,7 @@ import { Brain, Palette, Mic2, Target } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ServiceCard } from '@/components/ui/ServiceCard';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
 
 const services = [
   {
@@ -39,6 +40,16 @@ const services = [
 ];
 
 export function ServicesSection() {
+  const content = useSiteContentBatch([
+    'services_subtitle',
+    'services_title',
+    'services_description',
+  ], {
+    services_subtitle: 'What I Do',
+    services_title: 'I Don\'t Fit In One Box',
+    services_description: 'And that\'s my strength. Here\'s how I serve ambitious young Nigerians ready to level up.',
+  });
+
   return (
     <section className="section-padding relative overflow-hidden">
       {/* Background */}
@@ -47,9 +58,9 @@ export function ServicesSection() {
       <div className="section-container relative z-10">
         <AnimatedSection>
           <SectionHeader
-            subtitle="What I Do"
-            title="I Don't Fit In One Box"
-            description="And that's my strength. Here's how I serve ambitious young Nigerians ready to level up."
+            subtitle={content.services_subtitle}
+            title={content.services_title}
+            description={content.services_description}
           />
         </AnimatedSection>
 
