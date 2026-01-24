@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Calendar as CalendarIcon, Loader2, ExternalLink } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
@@ -50,81 +49,99 @@ export function SpeakingHighlights() {
   };
 
   return (
-    <section className="section-padding relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-
-      <div className="section-container relative z-10">
+    <section className="section-padding bg-card/30">
+      <div className="section-container">
         <AnimatedSection>
-          <SectionHeader
-            subtitle="Speaking"
-            title="Upcoming Events"
-            description="Join me at these upcoming sessions where I share insights on mindset, skills, and success."
-          />
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+            <div>
+              <span className="editorial-subtitle mb-6 block">Speaking</span>
+              <h2 className="text-headline font-heading font-bold text-foreground">
+                Upcoming Events
+              </h2>
+            </div>
+            <Link
+              to="/speaking"
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground editorial-link group"
+            >
+              View All Events
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+            </Link>
+          </div>
         </AnimatedSection>
 
         {isLoading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
           </div>
         ) : events.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">No upcoming events scheduled. Check back soon!</p>
+          <div className="text-center py-16">
+            <p className="text-muted-foreground mb-4">No upcoming events scheduled.</p>
+            <Link to="/speaking" className="text-sm font-medium text-foreground editorial-link">
+              View past events
+            </Link>
           </div>
         ) : (
           <div className="grid lg:grid-cols-2 gap-8">
             {events.map((event, index) => (
               <AnimatedSection key={event.id} delay={index * 150}>
-                <div className="group flex flex-col md:flex-row gap-6 bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all duration-500 hover:shadow-xl">
+                <div className="group grid md:grid-cols-12 gap-6 border-t border-border pt-8">
                   {/* Image */}
-                  <div className="md:w-1/3 flex-shrink-0">
+                  <div className="md:col-span-5">
                     {event.image_url ? (
-                      <div className="aspect-square rounded-xl overflow-hidden">
-                        <img src={event.image_url} alt={event.title} className="w-full h-full object-cover" />
+                      <div className="relative overflow-hidden aspect-[4/3] bg-muted">
+                        <img 
+                          src={event.image_url} 
+                          alt={event.title} 
+                          className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" 
+                        />
                       </div>
                     ) : (
                       <ImagePlaceholder
                         label="Event Photo"
-                        aspectRatio="square"
-                        className="w-full"
+                        aspectRatio="video"
+                        className="border-0"
                       />
                     )}
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 flex flex-col justify-center">
-                    <div className="flex flex-wrap gap-3 mb-3">
-                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <div className="md:col-span-7 flex flex-col justify-center">
+                    <div className="flex flex-wrap gap-4 mb-4">
+                      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
                         <CalendarIcon className="w-3 h-3" />
                         {formatDate(event.event_date)}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
                         <MapPin className="w-3 h-3" />
                         {event.location}
                       </span>
                     </div>
-                    <h3 className="text-xl font-heading font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    
+                    <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2 group-hover:text-accent transition-colors duration-300">
                       {event.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground mb-1">{event.event_name}</p>
+                    <p className="text-sm text-muted-foreground mb-2">{event.event_name}</p>
+                    
                     {event.description && (
-                      <p className="text-sm text-muted-foreground mb-4">
+                      <p className="text-sm text-muted-foreground mb-6 line-clamp-2 editorial-spacing">
                         {event.description}
                       </p>
                     )}
+                    
                     {event.registration_url ? (
                       <a 
                         href={event.registration_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-accent self-start text-sm py-2 px-4 inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-accent transition-colors duration-300"
                       >
-                        Register Now <ExternalLink className="w-3 h-3" />
+                        Register Now 
+                        <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (
-                      <button className="btn-accent self-start text-sm py-2 px-4">
-                        Register Now
-                      </button>
+                      <span className="text-sm font-medium text-muted-foreground">
+                        Registration coming soon
+                      </span>
                     )}
                   </div>
                 </div>
@@ -132,18 +149,6 @@ export function SpeakingHighlights() {
             ))}
           </div>
         )}
-
-        <AnimatedSection delay={400}>
-          <div className="text-center mt-12">
-            <Link
-              to="/speaking"
-              className="inline-flex items-center gap-2 text-primary font-semibold hover:text-accent transition-colors group"
-            >
-              See All Speaking Events
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </AnimatedSection>
       </div>
     </section>
   );

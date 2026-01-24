@@ -10,30 +10,42 @@ interface ImagePlaceholderProps {
 const aspectRatioClasses = {
   square: 'aspect-square',
   video: 'aspect-video',
-  portrait: 'aspect-[3/4]',
+  portrait: 'aspect-[4/5]',
   wide: 'aspect-[16/9]',
 };
 
 export function ImagePlaceholder({
-  label = 'Upload Your Photo Here',
+  label = 'Upload Photo',
   className,
   aspectRatio = 'square',
 }: ImagePlaceholderProps) {
   return (
     <div
       className={cn(
-        'relative bg-gradient-to-br from-muted to-muted/50 rounded-2xl overflow-hidden',
-        'flex flex-col items-center justify-center gap-3',
-        'border-2 border-dashed border-border',
-        'group transition-all duration-300 hover:border-primary/50',
+        'relative bg-muted overflow-hidden',
+        'flex flex-col items-center justify-center gap-4',
+        'border border-border/50',
+        'group transition-all duration-500',
         aspectRatioClasses[aspectRatio],
         className
       )}
     >
-      <div className="absolute inset-0 bg-hero-pattern opacity-30" />
-      <ImageIcon className="w-12 h-12 text-muted-foreground/50 group-hover:text-primary/50 transition-colors" />
-      <span className="text-sm text-muted-foreground/70 font-medium text-center px-4">
-        [{label}]
+      {/* Subtle pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]" 
+        style={{
+          backgroundImage: `linear-gradient(45deg, currentColor 25%, transparent 25%),
+                            linear-gradient(-45deg, currentColor 25%, transparent 25%),
+                            linear-gradient(45deg, transparent 75%, currentColor 75%),
+                            linear-gradient(-45deg, transparent 75%, currentColor 75%)`,
+          backgroundSize: '20px 20px',
+          backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0px'
+        }}
+      />
+      
+      <ImageIcon className="w-8 h-8 text-muted-foreground/30" />
+      <span className="text-xs uppercase tracking-widest text-muted-foreground/50 text-center px-4">
+        {label}
       </span>
     </div>
   );

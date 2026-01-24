@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["'Clash Display'", "system-ui", "sans-serif"],
-        body: ["'Satoshi'", "system-ui", "sans-serif"],
-        sans: ["'Satoshi'", "system-ui", "sans-serif"],
+        heading: ["'Playfair Display'", "Georgia", "serif"],
+        body: ["'Inter'", "system-ui", "sans-serif"],
+        sans: ["'Inter'", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,16 +52,21 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        terracotta: "hsl(var(--terracotta))",
-        sand: "hsl(var(--sand))",
-        clay: "hsl(var(--clay))",
+        gold: "hsl(var(--gold))",
+        cream: "hsl(var(--cream))",
         charcoal: "hsl(var(--charcoal))",
+        "warm-grey": "hsl(var(--warm-grey))",
         "off-white": "hsl(var(--off-white))",
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontSize: {
+        'display': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'headline': ['clamp(2rem, 5vw, 4rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
+        'title': ['clamp(1.5rem, 3vw, 2.5rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
       },
       keyframes: {
         "accordion-down": {
@@ -78,15 +83,7 @@ export default {
         },
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        pulse: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.5" },
-        },
-        wiggle: {
-          "0%, 100%": { transform: "rotate(-3deg)" },
-          "50%": { transform: "rotate(3deg)" },
+          "50%": { transform: "translateY(-10px)" },
         },
       },
       animation: {
@@ -94,12 +91,6 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         shimmer: "shimmer 2s linear infinite",
         float: "float 6s ease-in-out infinite",
-        "pulse-slow": "pulse 3s ease-in-out infinite",
-        wiggle: "wiggle 0.5s ease-in-out infinite",
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "hero-pattern": "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232D5016' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
       },
     },
   },

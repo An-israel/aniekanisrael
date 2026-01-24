@@ -5,14 +5,12 @@ import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'What I Do', path: '/services' },
+  { label: 'Services', path: '/services' },
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'Speaking', path: '/speaking' },
   { label: 'Coaching', path: '/coaching' },
   { label: 'Resources', path: '/resources' },
-  { label: 'Contact', path: '/contact' },
 ];
 
 export function Header() {
@@ -22,7 +20,7 @@ export function Header() {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -34,10 +32,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         isScrolled
-          ? 'bg-background/90 backdrop-blur-lg shadow-lg py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-background/95 backdrop-blur-xl py-4 border-b border-border/50'
+          : 'bg-transparent py-6'
       )}
     >
       <div className="section-container">
@@ -45,22 +43,22 @@ export function Header() {
           {/* Logo */}
           <Link
             to="/"
-            className="text-xl md:text-2xl font-heading font-bold text-foreground hover:text-primary transition-colors"
+            className="text-xl font-heading font-bold text-foreground tracking-tight hover:text-accent transition-colors duration-300"
           >
-            ANIEKAN<span className="text-primary">.</span>
+            ANIEKAN<span className="text-accent">.</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  'px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300',
+                  'text-sm font-medium tracking-wide transition-all duration-300 editorial-link',
                   location.pathname === item.path
-                    ? 'text-primary bg-primary/10'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {item.label}
@@ -68,57 +66,85 @@ export function Header() {
             ))}
           </div>
 
-          {/* Theme Toggle & Mobile Menu Button */}
-          <div className="flex items-center gap-2">
+          {/* Right side */}
+          <div className="hidden lg:flex items-center gap-6">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-all duration-300 hover:scale-105"
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
               aria-label="Toggle theme"
             >
               {theme === 'light' ? (
-                <Moon className="w-5 h-5 text-foreground" />
+                <Moon className="w-4 h-4" />
               ) : (
-                <Sun className="w-5 h-5 text-foreground" />
+                <Sun className="w-4 h-4" />
+              )}
+            </button>
+            <Link
+              to="/contact"
+              className="text-sm font-medium tracking-wide bg-foreground text-background px-5 py-2.5 hover:bg-foreground/90 transition-all duration-300"
+            >
+              Contact
+            </Link>
+          </div>
+
+          {/* Mobile controls */}
+          <div className="flex items-center gap-3 lg:hidden">
+            <button
+              onClick={toggleTheme}
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
+              aria-label="Toggle theme"
+            >
+              {theme === 'light' ? (
+                <Moon className="w-4 h-4" />
+              ) : (
+                <Sun className="w-4 h-4" />
               )}
             </button>
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-muted hover:bg-muted/80 transition-all duration-300"
+              className="p-2 text-foreground"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-foreground" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-5 h-5 text-foreground" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
         </nav>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu - Full screen overlay */}
         <div
           className={cn(
-            'lg:hidden overflow-hidden transition-all duration-300',
-            isMobileMenuOpen ? 'max-h-[500px] opacity-100 mt-4' : 'max-h-0 opacity-0'
+            'lg:hidden fixed inset-0 top-[60px] bg-background z-40 transition-all duration-500',
+            isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           )}
         >
-          <div className="bg-card rounded-xl p-4 shadow-xl border border-border">
-            {navItems.map((item, index) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={cn(
-                  'block px-4 py-3 text-base font-medium rounded-lg transition-all duration-300',
-                  location.pathname === item.path
-                    ? 'text-primary bg-primary/10'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                )}
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="section-container py-12">
+            <nav className="flex flex-col gap-1">
+              {[{ label: 'Home', path: '/' }, ...navItems, { label: 'Contact', path: '/contact' }].map((item, index) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={cn(
+                    'py-4 text-2xl font-heading font-medium border-b border-border/50 transition-all duration-300',
+                    location.pathname === item.path
+                      ? 'text-foreground'
+                      : 'text-muted-foreground hover:text-foreground hover:pl-4'
+                  )}
+                  style={{ 
+                    animationDelay: `${index * 50}ms`,
+                    opacity: isMobileMenuOpen ? 1 : 0,
+                    transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-20px)',
+                    transition: `all 0.4s ease ${index * 0.05}s`
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </div>
