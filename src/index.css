@@ -2,97 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Aniekan Israel Personal Brand - Design System
-   Primary: Deep Forest Green
-   Accent: Vibrant Golden Yellow
-   Supporting: Terracotta, Sand, Warm Earth Tones
+/* Aniekan Israel Personal Brand - Premium Editorial Design System
+   Inspired by high-authority, minimalist aesthetics
+   Primary: Deep charcoal/black
+   Accent: Warm gold
+   Neutrals: Off-white, warm greys
 */
 
 @layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+  
   :root {
-    --background: 45 20% 97%;
-    --foreground: 0 0% 15%;
+    --background: 40 20% 98%;
+    --foreground: 0 0% 8%;
 
-    --card: 45 20% 99%;
-    --card-foreground: 0 0% 15%;
+    --card: 40 15% 96%;
+    --card-foreground: 0 0% 8%;
 
-    --popover: 45 20% 99%;
-    --popover-foreground: 0 0% 15%;
+    --popover: 40 15% 96%;
+    --popover-foreground: 0 0% 8%;
 
-    --primary: 90 55% 20%;
-    --primary-foreground: 45 20% 97%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 20% 98%;
 
-    --secondary: 45 30% 92%;
-    --secondary-foreground: 90 55% 20%;
+    --secondary: 40 10% 92%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 45 20% 92%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 40 10% 90%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 45 100% 50%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 38 70% 50%;
+    --accent-foreground: 0 0% 5%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 45 20% 85%;
-    --input: 45 20% 85%;
-    --ring: 90 55% 20%;
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 0 0% 8%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom brand colors */
-    --terracotta: 15 60% 50%;
-    --sand: 35 40% 80%;
-    --clay: 25 35% 45%;
-    --charcoal: 0 0% 18%;
-    --off-white: 45 20% 97%;
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(90 55% 20%) 0%, hsl(90 45% 30%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(45 100% 50%) 0%, hsl(35 100% 55%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(45 20% 97%) 0%, hsl(90 30% 95%) 50%, hsl(45 40% 95%) 100%);
+    /* Premium brand colors */
+    --gold: 38 70% 50%;
+    --cream: 40 30% 95%;
+    --charcoal: 0 0% 12%;
+    --warm-grey: 30 5% 60%;
+    --off-white: 40 20% 98%;
   }
 
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 45 20% 95%;
+    --background: 0 0% 4%;
+    --foreground: 40 15% 95%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 45 20% 95%;
+    --card: 0 0% 7%;
+    --card-foreground: 40 15% 95%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 45 20% 95%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 15% 95%;
 
-    --primary: 90 50% 45%;
-    --primary-foreground: 0 0% 5%;
+    --primary: 40 15% 95%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 45 20% 95%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 15% 95%;
 
-    --muted: 0 0% 18%;
-    --muted-foreground: 45 10% 60%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 55%;
 
-    --accent: 45 100% 50%;
+    --accent: 38 70% 55%;
     --accent-foreground: 0 0% 5%;
 
     --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 90 50% 45%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 40 15% 95%;
 
     /* Dark mode brand colors */
-    --terracotta: 15 50% 55%;
-    --sand: 35 30% 40%;
-    --clay: 25 30% 55%;
-    --charcoal: 0 0% 85%;
-    --off-white: 0 0% 8%;
-
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(90 50% 25%) 0%, hsl(90 45% 35%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(45 100% 45%) 0%, hsl(35 90% 50%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(90 20% 10%) 50%, hsl(45 15% 10%) 100%);
+    --gold: 38 70% 55%;
+    --cream: 40 20% 15%;
+    --charcoal: 40 10% 90%;
+    --warm-grey: 30 5% 50%;
+    --off-white: 0 0% 4%;
   }
 }
 
@@ -103,77 +96,111 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
+    font-feature-settings: "liga" 1, "kern" 1;
   }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-6xl mx-auto px-6 sm:px-8 lg:px-12;
   }
 
   .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+    @apply py-20 md:py-28 lg:py-36;
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--accent)) 100%);
   }
 
   .glass-card {
-    @apply bg-card/80 backdrop-blur-lg border border-border/50 shadow-xl;
+    @apply bg-card/90 backdrop-blur-xl border border-border/30;
   }
 
   .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+    @apply transition-all duration-500 hover:-translate-y-1;
   }
 
+  /* Premium button styles */
   .btn-primary {
-    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold 
-           transition-all duration-300 hover:scale-105 hover:shadow-lg 
-           active:scale-95;
+    @apply bg-foreground text-background px-8 py-4 font-medium tracking-wide
+           transition-all duration-500 hover:bg-foreground/90
+           border border-transparent;
   }
 
   .btn-outline {
-    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold 
-           transition-all duration-300 hover:bg-primary hover:text-primary-foreground 
-           hover:scale-105 active:scale-95;
+    @apply border border-foreground/20 text-foreground px-8 py-4 font-medium tracking-wide
+           transition-all duration-500 hover:border-foreground hover:bg-foreground hover:text-background;
   }
 
   .btn-accent {
-    @apply bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold 
-           transition-all duration-300 hover:scale-105 hover:shadow-lg 
-           hover:shadow-accent/30 active:scale-95;
+    @apply bg-accent text-accent-foreground px-8 py-4 font-medium tracking-wide
+           transition-all duration-500 hover:bg-accent/90;
+  }
+
+  /* Editorial link style */
+  .editorial-link {
+    @apply relative inline-block;
+  }
+
+  .editorial-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-current transform origin-right scale-x-0 transition-transform duration-500;
+  }
+
+  .editorial-link:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Premium image treatment */
+  .premium-image {
+    @apply relative overflow-hidden;
+  }
+
+  .premium-image::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-background/20 to-transparent opacity-0 transition-opacity duration-500;
+  }
+
+  .premium-image:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Subtle subtitle styling */
+  .editorial-subtitle {
+    @apply text-xs uppercase tracking-[0.3em] text-muted-foreground font-medium;
   }
 }
 
 @layer utilities {
   .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
+    animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-slide-right {
-    animation: slideRight 0.6s ease-out forwards;
+    animation: slideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-slide-left {
-    animation: slideLeft 0.6s ease-out forwards;
+    animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .animate-bounce-subtle {
-    animation: bounceSlight 2s ease-in-out infinite;
+  .animate-reveal {
+    animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .stagger-1 { animation-delay: 0.1s; }
@@ -186,12 +213,17 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Premium spacing */
+  .editorial-spacing {
+    letter-spacing: 0.02em;
+  }
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -211,7 +243,7 @@
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
@@ -222,7 +254,7 @@
 @keyframes slideRight {
   from {
     opacity: 0;
-    transform: translateX(-60px);
+    transform: translateX(-40px);
   }
   to {
     opacity: 1;
@@ -233,7 +265,7 @@
 @keyframes slideLeft {
   from {
     opacity: 0;
-    transform: translateX(60px);
+    transform: translateX(40px);
   }
   to {
     opacity: 1;
@@ -241,12 +273,14 @@
   }
 }
 
-@keyframes bounceSlight {
-  0%, 100% {
-    transform: translateY(0);
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
   }
-  50% {
-    transform: translateY(-8px);
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
   }
 }
 
@@ -256,22 +290,27 @@
 }
 
 .scroll-animate.visible {
-  animation: fadeUp 0.6s ease-out forwards;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom scrollbar */
+/* Premium scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-muted;
+  @apply bg-transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/30 rounded-full;
+  @apply bg-foreground/10 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary/50;
+  @apply bg-foreground/20;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-foreground text-background;
 }

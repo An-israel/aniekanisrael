@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  size?: 'default' | 'large';
 }
 
 export function SectionHeader({
@@ -14,25 +15,31 @@ export function SectionHeader({
   description,
   align = 'center',
   className,
+  size = 'default',
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        'max-w-3xl mb-12 md:mb-16',
+        'max-w-3xl mb-16 md:mb-20',
         align === 'center' ? 'mx-auto text-center' : 'text-left',
         className
       )}
     >
       {subtitle && (
-        <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+        <span className="editorial-subtitle mb-6 block">
           {subtitle}
         </span>
       )}
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
+      <h2 
+        className={cn(
+          'font-heading font-bold text-foreground mb-6',
+          size === 'large' ? 'text-headline' : 'text-title'
+        )}
+      >
         {title}
       </h2>
       {description && (
-        <p className="text-lg text-muted-foreground leading-relaxed">
+        <p className="text-lg text-muted-foreground leading-relaxed editorial-spacing max-w-2xl mx-auto">
           {description}
         </p>
       )}
