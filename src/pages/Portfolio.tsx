@@ -7,6 +7,8 @@ import { PortfolioDetailModal } from '@/components/portfolio/PortfolioDetailModa
 import { cn } from '@/lib/utils';
 import { Eye, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
+import { PageTransition } from '@/components/layout/PageTransition';
 
 interface PortfolioAsset {
   id: string;
@@ -39,6 +41,15 @@ const Portfolio = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const content = useSiteContentBatch(
+    ['portfolio_subtitle', 'portfolio_title', 'portfolio_description'],
+    {
+      portfolio_subtitle: 'Portfolio',
+      portfolio_title: 'My Design Work',
+      portfolio_description: 'A showcase of projects that reflect my creative vision and expertise.',
+    }
+  );
 
   useEffect(() => {
     fetchProjects();
@@ -83,71 +94,99 @@ const Portfolio = () => {
 
   return (
     <Layout>
-      <section className="pt-32 pb-16">
-        <div className="section-container">
-          <AnimatedSection>
-            <SectionHeader subtitle="Portfolio" title="My Design Work" description="A showcase of projects that reflect my creative vision and expertise." />
-          </AnimatedSection>
-          <AnimatedSection delay={100}>
-            <div className="flex flex-wrap justify-center gap-2 mb-12">
-              {categories.map(cat => (
-                <button key={cat} onClick={() => setActive(cat)} className={cn('px-4 py-2 rounded-full text-sm font-medium transition-all', active === cat ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/80')}>
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </AnimatedSection>
+      <PageTransition>
+        <section className="pt-32 pb-24">
+          <div className="section-container">
+            <AnimatedSection>
+              <div className="max-w-3xl mx-auto text-center mb-16">
+                <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium">
+                  {content.portfolio_subtitle}
+                </span>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mt-4 mb-6">
+                  {content.portfolio_title}
+                </h1>
+                <p className="text-xl text-muted-foreground">
+                  {content.portfolio_description}
+                </p>
+              </div>
+            </AnimatedSection>
 
-          {isLoading ? (
-            <div className="flex justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">No projects found in this category.</p>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((p, i) => (
-                <AnimatedSection key={p.id} delay={i * 50}>
-                  <div 
-                    onClick={() => openProject(p)}
-                    className="group bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer"
+            <AnimatedSection delay={100}>
+              <div className="flex flex-wrap justify-center gap-3 mb-16">
+                {categories.map(cat => (
+                  <button 
+                    key={cat} 
+                    onClick={() => setActive(cat)} 
+                    className={cn(
+                      'px-6 py-2.5 text-sm font-medium transition-all duration-300 border',
+                      active === cat 
+                        ? 'bg-primary text-primary-foreground border-primary' 
+                        : 'bg-transparent text-muted-foreground border-border hover:border-primary hover:text-primary'
+                    )}
                   >
-                    <div className="relative overflow-hidden aspect-video">
-                      {p.thumbnail_url ? (
-                        <img src={p.thumbnail_url} alt={p.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <ImagePlaceholder label={`Add ${p.title} Image`} aspectRatio="video" className="rounded-none border-0" />
-                      )}
-                      {/* Hover Overlay */}
-                      <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div className="text-primary-foreground text-center">
-                          <Eye className="w-8 h-8 mx-auto mb-2" />
-                          <span className="text-sm font-medium">View Project</span>
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </AnimatedSection>
+
+            {isLoading ? (
+              <div className="flex justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              </div>
+            ) : filtered.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground text-lg">No projects found in this category.</p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filtered.map((p, i) => (
+                  <AnimatedSection key={p.id} delay={i * 50}>
+                    <div 
+                      onClick={() => openProject(p)}
+                      className="group cursor-pointer"
+                    >
+                      <div className="relative overflow-hidden aspect-[4/3] mb-5">
+                        {p.thumbnail_url ? (
+                          <img 
+                            src={p.thumbnail_url} 
+                            alt={p.title} 
+                            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" 
+                          />
+                        ) : (
+                          <ImagePlaceholder label={`Add ${p.title} Image`} aspectRatio="video" className="h-full" />
+                        )}
+                        {/* Hover Overlay */}
+                        <div className="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+                          <div className="text-primary-foreground text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <Eye className="w-8 h-8 mx-auto mb-3" />
+                            <span className="text-sm font-medium uppercase tracking-wider">View Project</span>
+                          </div>
                         </div>
                       </div>
+                      <div>
+                        <span className="text-xs uppercase tracking-wider text-primary">{p.category}</span>
+                        <h3 className="text-xl font-heading font-bold mt-2 mb-2 group-hover:text-primary transition-colors">
+                          {p.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground line-clamp-2">{p.description}</p>
+                      </div>
                     </div>
-                    <div className="p-5">
-                      <span className="text-xs text-primary bg-primary/10 px-2 py-1 rounded-full">{p.category}</span>
-                      <h3 className="text-lg font-heading font-bold mt-3 mb-1 group-hover:text-primary transition-colors">{p.title}</h3>
-                      <p className="text-sm text-muted-foreground">{p.description}</p>
-                    </div>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+                  </AnimatedSection>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
 
-      {/* Project Detail Modal */}
-      <PortfolioDetailModal 
-        project={selectedProject} 
-        assets={projectAssets}
-        isOpen={isModalOpen} 
-        onClose={closeModal} 
-      />
+        {/* Project Detail Modal */}
+        <PortfolioDetailModal 
+          project={selectedProject} 
+          assets={projectAssets}
+          isOpen={isModalOpen} 
+          onClose={closeModal} 
+        />
+      </PageTransition>
     </Layout>
   );
 };
