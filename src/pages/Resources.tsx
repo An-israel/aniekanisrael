@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Download, Lock, Loader2, ExternalLink } from 'lucide-react';
+import { Download, Lock, Loader2, ExternalLink, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
+import { PageTransition } from '@/components/layout/PageTransition';
 
 interface Resource {
   id: string;
@@ -23,6 +24,15 @@ const Resources = () => {
   const [tab, setTab] = useState<'free' | 'premium'>('free');
   const [resources, setResources] = useState<Resource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const content = useSiteContentBatch(
+    ['resources_subtitle', 'resources_title', 'resources_description'],
+    {
+      resources_subtitle: 'Resources',
+      resources_title: 'Level Up Your Game',
+      resources_description: 'Free and premium resources to help you master mindset, skills, and strategy.',
+    }
+  );
 
   useEffect(() => {
     fetchResources();
@@ -45,73 +55,123 @@ const Resources = () => {
 
   return (
     <Layout>
-      <section className="pt-32 pb-16">
-        <div className="section-container">
-          <AnimatedSection>
-            <SectionHeader subtitle="Resources" title="Level Up Your Game" description="Free and premium resources to help you master mindset, skills, and strategy." />
-          </AnimatedSection>
+      <PageTransition>
+        <section className="pt-32 pb-24">
+          <div className="section-container">
+            <AnimatedSection>
+              <div className="max-w-3xl mx-auto text-center mb-16">
+                <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium">
+                  {content.resources_subtitle}
+                </span>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mt-4 mb-6">
+                  {content.resources_title}
+                </h1>
+                <p className="text-xl text-muted-foreground">
+                  {content.resources_description}
+                </p>
+              </div>
+            </AnimatedSection>
 
-          <AnimatedSection delay={100}>
-            <div className="flex justify-center gap-2 mb-12">
-              <button onClick={() => setTab('free')} className={cn('px-6 py-2 rounded-full font-medium transition-all', tab === 'free' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
-                Free Resources
-              </button>
-              <button onClick={() => setTab('premium')} className={cn('px-6 py-2 rounded-full font-medium transition-all', tab === 'premium' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
-                Premium Resources
-              </button>
-            </div>
-          </AnimatedSection>
+            <AnimatedSection delay={100}>
+              <div className="flex justify-center gap-4 mb-16">
+                <button 
+                  onClick={() => setTab('free')} 
+                  className={cn(
+                    'px-8 py-3 font-medium transition-all duration-300 border',
+                    tab === 'free' 
+                      ? 'bg-primary text-primary-foreground border-primary' 
+                      : 'bg-transparent text-muted-foreground border-border hover:border-primary hover:text-primary'
+                  )}
+                >
+                  Free Resources
+                </button>
+                <button 
+                  onClick={() => setTab('premium')} 
+                  className={cn(
+                    'px-8 py-3 font-medium transition-all duration-300 border',
+                    tab === 'premium' 
+                      ? 'bg-primary text-primary-foreground border-primary' 
+                      : 'bg-transparent text-muted-foreground border-border hover:border-primary hover:text-primary'
+                  )}
+                >
+                  Premium Resources
+                </button>
+              </div>
+            </AnimatedSection>
 
-          {isLoading ? (
-            <div className="flex justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            </div>
-          ) : filteredResources.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">No {tab} resources available yet. Check back soon!</p>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredResources.map((r, i) => (
-                <AnimatedSection key={r.id} delay={i * 50}>
-                  <div className="bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl">
-                    {r.thumbnail_url && (
-                      <div className="aspect-video rounded-xl overflow-hidden mb-4">
-                        <img src={r.thumbnail_url} alt={r.title} className="w-full h-full object-cover" />
+            {isLoading ? (
+              <div className="flex justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              </div>
+            ) : filteredResources.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground text-lg">
+                  No {tab} resources available yet. Check back soon!
+                </p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredResources.map((r, i) => (
+                  <AnimatedSection key={r.id} delay={i * 50}>
+                    <div className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card">
+                      {r.thumbnail_url && (
+                        <div className="aspect-video overflow-hidden">
+                          <img 
+                            src={r.thumbnail_url} 
+                            alt={r.title} 
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                          />
+                        </div>
+                      )}
+                      
+                      <div className="p-8 flex flex-col flex-1">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-10 h-10 border border-primary/20 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all duration-300">
+                            {tab === 'free' ? (
+                              <Download className="w-5 h-5 text-primary" />
+                            ) : (
+                              <Lock className="w-5 h-5 text-primary" />
+                            )}
+                          </div>
+                          <span className="text-xs uppercase tracking-wider text-muted-foreground">
+                            {tab === 'free' ? r.resource_type : `₦${r.price?.toLocaleString() || 0}`}
+                          </span>
+                        </div>
+                        
+                        <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors">
+                          {r.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                          {r.description}
+                        </p>
+                        
+                        <div className="mt-6 pt-6 border-t border-border">
+                          {r.download_url ? (
+                            <a 
+                              href={r.download_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                            >
+                              {tab === 'free' ? 'Download Free' : 'Get Access'} 
+                              <ArrowRight className="w-4 h-4" />
+                            </a>
+                          ) : (
+                            <button className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors">
+                              {tab === 'free' ? 'Download Free' : 'Get Access'}
+                              <ArrowRight className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    )}
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      {tab === 'free' ? <Download className="w-6 h-6 text-primary" /> : <Lock className="w-6 h-6 text-accent" />}
                     </div>
-                    <span className="text-xs bg-muted px-2 py-1 rounded-full capitalize">
-                      {tab === 'free' ? r.resource_type : `₦${r.price?.toLocaleString() || 0}`}
-                    </span>
-                    <h3 className="text-lg font-heading font-bold mt-3 mb-2">{r.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">{r.description}</p>
-                    {r.download_url ? (
-                      <a 
-                        href={r.download_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(
-                          "text-sm py-2 px-4 inline-flex items-center gap-2",
-                          tab === 'free' ? 'btn-outline' : 'btn-accent'
-                        )}
-                      >
-                        {tab === 'free' ? 'Download Free' : 'Get Access'} <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ) : (
-                      <button className={tab === 'free' ? 'btn-outline text-sm py-2 px-4' : 'btn-accent text-sm py-2 px-4'}>
-                        {tab === 'free' ? 'Download Free' : 'Get Access'}
-                      </button>
-                    )}
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+                  </AnimatedSection>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      </PageTransition>
     </Layout>
   );
 };

@@ -3,10 +3,12 @@ import { Layout } from '@/components/layout/Layout';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
-import { Loader2, ExternalLink, ShoppingCart } from 'lucide-react';
+import { Loader2, ExternalLink, ShoppingCart, ArrowRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { usePaystackPayment } from 'react-paystack';
 import { useToast } from '@/hooks/use-toast';
+import { useSiteContentBatch } from '@/hooks/useSiteContent';
+import { PageTransition } from '@/components/layout/PageTransition';
 
 interface CoachingProduct {
   id: string;
@@ -72,7 +74,7 @@ function PaystackButton({
   return (
     <button 
       onClick={handlePayment}
-      className="btn-primary text-sm py-2 px-4 inline-flex items-center gap-2"
+      className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
     >
       <ShoppingCart className="w-4 h-4" />
       Buy Now - ₦{product.price.toLocaleString()}
@@ -87,6 +89,15 @@ const Coaching = () => {
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<CoachingProduct | null>(null);
   const { toast } = useToast();
+
+  const content = useSiteContentBatch(
+    ['coaching_subtitle', 'coaching_title', 'coaching_description'],
+    {
+      coaching_subtitle: 'Coaching',
+      coaching_title: 'Mindset Coaching Services',
+      coaching_description: 'Transform your mindset, your skills, and your life. Here\'s how we can work together.',
+    }
+  );
 
   useEffect(() => {
     fetchProducts();
@@ -124,19 +135,11 @@ const Coaching = () => {
     setUserEmail('');
   };
 
-  // Group products by type
-  const groupedProducts = products.reduce((acc, product) => {
-    const type = product.product_type;
-    if (!acc[type]) acc[type] = [];
-    acc[type].push(product);
-    return acc;
-  }, {} as Record<string, CoachingProduct[]>);
-
   if (isLoading) {
     return (
       <Layout>
         <section className="pt-32 pb-16">
-          <div className="section-container flex justify-center py-12">
+          <div className="section-container flex justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div>
         </section>
@@ -146,160 +149,148 @@ const Coaching = () => {
 
   return (
     <Layout>
-      <section className="pt-32 pb-16">
-        <div className="section-container">
-          <AnimatedSection>
-            <SectionHeader 
-              subtitle="Coaching" 
-              title="Mindset Coaching Services" 
-              description="Transform your mindset, your skills, and your life. Here's how we can work together." 
-            />
-          </AnimatedSection>
+      <PageTransition>
+        <section className="pt-32 pb-24">
+          <div className="section-container">
+            <AnimatedSection>
+              <div className="max-w-3xl mx-auto text-center mb-20">
+                <span className="text-sm uppercase tracking-[0.2em] text-primary font-medium">
+                  {content.coaching_subtitle}
+                </span>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mt-4 mb-6">
+                  {content.coaching_title}
+                </h1>
+                <p className="text-xl text-muted-foreground">
+                  {content.coaching_description}
+                </p>
+              </div>
+            </AnimatedSection>
 
-          {products.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground mb-4">No coaching products available yet. Check back soon!</p>
-            </div>
-          ) : (
-            <>
-              {/* Products Grid */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {products.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground text-lg mb-4">No coaching products available yet. Check back soon!</p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {products.map((product, i) => (
                   <AnimatedSection key={product.id} delay={i * 50}>
-                    <div className="bg-card rounded-2xl p-6 border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group h-full flex flex-col">
+                    <div className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card">
                       {/* Thumbnail */}
                       {product.thumbnail_url ? (
-                        <div className="aspect-video rounded-xl overflow-hidden mb-4">
+                        <div className="aspect-video overflow-hidden">
                           <img 
                             src={product.thumbnail_url} 
                             alt={product.title} 
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         </div>
                       ) : (
-                        <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-2xl">
-                          {productTypeIcons[product.product_type] || '📦'}
+                        <div className="p-8 pb-0">
+                          <div className="w-16 h-16 border border-border group-hover:border-primary group-hover:bg-primary/10 flex items-center justify-center text-2xl transition-all duration-300">
+                            {productTypeIcons[product.product_type] || '📦'}
+                          </div>
                         </div>
                       )}
 
-                      {/* Type Badge */}
-                      <span className="text-xs bg-muted px-2 py-1 rounded-full w-fit mb-3">
-                        {productTypeLabels[product.product_type] || product.product_type}
-                      </span>
-
-                      {/* Content */}
-                      <h3 className="text-lg font-heading font-bold mb-2">{product.title}</h3>
-                      <p className="text-sm text-muted-foreground mb-4 flex-1">{product.description}</p>
-
-                      {/* Duration if applicable */}
-                      {product.duration && (
-                        <p className="text-xs text-primary mb-3">Duration: {product.duration}</p>
-                      )}
-
-                      {/* Price & CTA */}
-                      <div className="flex items-center justify-between mt-auto pt-4 border-t border-border">
-                        <span className="font-bold text-lg text-primary">
-                          ₦{product.price.toLocaleString()}
+                      <div className="p-8 flex flex-col flex-1">
+                        {/* Type Badge */}
+                        <span className="text-xs uppercase tracking-wider text-primary mb-4">
+                          {productTypeLabels[product.product_type] || product.product_type}
                         </span>
-                        {product.booking_url ? (
-                          <a 
-                            href={product.booking_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-primary text-sm py-2 px-4 inline-flex items-center gap-2"
-                          >
-                            Book Now <ExternalLink className="w-3 h-3" />
-                          </a>
-                        ) : (
-                          <button 
-                            onClick={() => handleProductClick(product)}
-                            className="btn-primary text-sm py-2 px-4 inline-flex items-center gap-2"
-                          >
-                            <ShoppingCart className="w-4 h-4" />
-                            Buy Now
-                          </button>
+
+                        {/* Content */}
+                        <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors">
+                          {product.title}
+                        </h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                          {product.description}
+                        </p>
+
+                        {/* Duration if applicable */}
+                        {product.duration && (
+                          <p className="text-xs text-primary mt-4">Duration: {product.duration}</p>
                         )}
+
+                        {/* Price & CTA */}
+                        <div className="flex items-center justify-between mt-6 pt-6 border-t border-border">
+                          <span className="font-heading font-bold text-2xl text-primary">
+                            ₦{product.price.toLocaleString()}
+                          </span>
+                          {product.booking_url ? (
+                            <a 
+                              href={product.booking_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                            >
+                              Book Now <ArrowRight className="w-4 h-4" />
+                            </a>
+                          ) : (
+                            <button 
+                              onClick={() => handleProductClick(product)}
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                            >
+                              Buy Now <ArrowRight className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </AnimatedSection>
                 ))}
               </div>
-            </>
-          )}
-
-          {/* Testimonials Placeholder */}
-          <AnimatedSection>
-            <h3 className="text-2xl font-heading font-bold text-center mb-8">Client Testimonials</h3>
-          </AnimatedSection>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { name: 'Coming Soon', role: 'Student', quote: 'Client testimonials about transformation and results will appear here.' },
-              { name: 'Coming Soon', role: 'Entrepreneur', quote: 'Client testimonials about coaching impact will appear here.' },
-            ].map((t, i) => (
-              <AnimatedSection key={i} delay={i * 100}>
-                <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
-                  <div className="flex items-center gap-4 mb-4">
-                    <ImagePlaceholder label="Photo" className="w-14 h-14 rounded-full" />
-                    <div>
-                      <p className="font-bold">{t.name}</p>
-                      <p className="text-sm text-muted-foreground">{t.role}</p>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground italic">"{t.quote}"</p>
-                </div>
-              </AnimatedSection>
-            ))}
+            )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Email Modal for Payment */}
-      {showEmailModal && selectedProduct && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-background rounded-2xl p-6 max-w-md w-full border border-border shadow-xl">
-            <h3 className="text-xl font-heading font-bold mb-2">Complete Your Purchase</h3>
-            <p className="text-muted-foreground text-sm mb-4">
-              You're about to purchase: <strong>{selectedProduct.title}</strong>
-            </p>
-            <p className="text-2xl font-bold text-primary mb-4">
-              ₦{selectedProduct.price.toLocaleString()}
-            </p>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="text-sm font-medium mb-1 block">Your Email</label>
-                <input
-                  type="email"
-                  value={userEmail}
-                  onChange={(e) => setUserEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full px-4 py-2 rounded-lg border border-input bg-background"
-                />
-              </div>
+        {/* Email Modal for Payment */}
+        {showEmailModal && selectedProduct && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-background border border-border p-8 max-w-md w-full shadow-2xl">
+              <h3 className="text-2xl font-heading font-bold mb-2">Complete Your Purchase</h3>
+              <p className="text-muted-foreground text-sm mb-6">
+                You're about to purchase: <strong>{selectedProduct.title}</strong>
+              </p>
+              <p className="text-3xl font-heading font-bold text-primary mb-6">
+                ₦{selectedProduct.price.toLocaleString()}
+              </p>
               
-              <div className="flex gap-3">
-                <button
-                  onClick={() => {
-                    setShowEmailModal(false);
-                    setSelectedProduct(null);
-                    setUserEmail('');
-                  }}
-                  className="flex-1 btn-outline py-2"
-                >
-                  Cancel
-                </button>
-                {userEmail && (
-                  <PaystackButton 
-                    product={selectedProduct} 
-                    email={userEmail}
-                    onSuccess={handlePaymentSuccess}
+              <div className="space-y-6">
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Your Email</label>
+                  <input
+                    type="email"
+                    value={userEmail}
+                    onChange={(e) => setUserEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full px-4 py-3 border border-input bg-background focus:border-primary outline-none transition-colors"
                   />
-                )}
+                </div>
+                
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => {
+                      setShowEmailModal(false);
+                      setSelectedProduct(null);
+                      setUserEmail('');
+                    }}
+                    className="flex-1 px-6 py-3 border border-border font-medium hover:bg-muted transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  {userEmail && (
+                    <PaystackButton 
+                      product={selectedProduct} 
+                      email={userEmail}
+                      onSuccess={handlePaymentSuccess}
+                    />
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </PageTransition>
     </Layout>
   );
 };
