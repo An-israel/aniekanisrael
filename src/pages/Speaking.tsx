@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 import { useSiteContentBatch } from '@/hooks/useSiteContent';
 import { PageTransition } from '@/components/layout/PageTransition';
+import { SpeakingEventModal } from '@/components/speaking/SpeakingEventModal';
 
 interface SpeakingEvent {
   id: string;
@@ -25,6 +26,18 @@ interface SpeakingEvent {
 const Speaking = () => {
   const [events, setEvents] = useState<SpeakingEvent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState<SpeakingEvent | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openEventModal = (event: SpeakingEvent) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const closeEventModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
 
   const content = useSiteContentBatch(
     ['speaking_subtitle', 'speaking_title', 'speaking_description'],
@@ -107,7 +120,10 @@ const Speaking = () => {
                 <div className="grid md:grid-cols-2 gap-8">
                   {upcomingEvents.map((e, i) => (
                     <AnimatedSection key={e.id} delay={i * 100}>
-                      <div className="group border border-primary/30 bg-primary/5 overflow-hidden hover:border-primary transition-all duration-500">
+                      <div 
+                        onClick={() => openEventModal(e)}
+                        className="group cursor-pointer border border-primary/30 bg-primary/5 overflow-hidden hover:border-primary transition-all duration-500"
+                      >
                         {e.image_url ? (
                           <div className="aspect-video overflow-hidden">
                             <img 
@@ -133,25 +149,14 @@ const Speaking = () => {
                               {e.location}
                             </span>
                           </div>
-                          <h3 className="text-2xl font-heading font-bold mb-2">{e.title}</h3>
+                          <h3 className="text-2xl font-heading font-bold mb-2 group-hover:text-primary transition-colors">{e.title}</h3>
                           <p className="text-sm text-primary mb-3">{e.event_name}</p>
                           {e.description && (
-                            <p className="text-muted-foreground mb-6">{e.description}</p>
+                            <p className="text-muted-foreground mb-6 line-clamp-2">{e.description}</p>
                           )}
-                          {e.registration_url ? (
-                            <a 
-                              href={e.registration_url} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
-                            >
-                              Register Now <ExternalLink className="w-4 h-4" />
-                            </a>
-                          ) : (
-                            <button className="px-6 py-3 bg-primary text-primary-foreground font-medium">
-                              Register Now
-                            </button>
-                          )}
+                          <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                            View Details <ArrowRight className="w-4 h-4" />
+                          </span>
                         </div>
                       </div>
                     </AnimatedSection>
@@ -171,7 +176,10 @@ const Speaking = () => {
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {pastEvents.map((e, i) => (
                     <AnimatedSection key={e.id} delay={i * 50}>
-                      <div className="group">
+                      <div 
+                        onClick={() => openEventModal(e)}
+                        className="group cursor-pointer"
+                      >
                         <div className="aspect-video overflow-hidden mb-4">
                           {e.image_url ? (
                             <img 
@@ -204,6 +212,13 @@ const Speaking = () => {
             )}
           </div>
         </section>
+
+        {/* Event Detail Modal */}
+        <SpeakingEventModal 
+          event={selectedEvent} 
+          isOpen={isModalOpen} 
+          onClose={closeEventModal} 
+        />
       </PageTransition>
     </Layout>
   );

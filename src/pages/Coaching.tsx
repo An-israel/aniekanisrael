@@ -9,6 +9,7 @@ import { usePaystackPayment } from 'react-paystack';
 import { useToast } from '@/hooks/use-toast';
 import { useSiteContentBatch } from '@/hooks/useSiteContent';
 import { PageTransition } from '@/components/layout/PageTransition';
+import { CoachingProductModal } from '@/components/coaching/CoachingProductModal';
 
 interface CoachingProduct {
   id: string;
@@ -88,7 +89,19 @@ const Coaching = () => {
   const [userEmail, setUserEmail] = useState('');
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<CoachingProduct | null>(null);
+  const [detailProduct, setDetailProduct] = useState<CoachingProduct | null>(null);
+  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const { toast } = useToast();
+
+  const openDetailModal = (product: CoachingProduct) => {
+    setDetailProduct(product);
+    setIsDetailModalOpen(true);
+  };
+
+  const closeDetailModal = () => {
+    setIsDetailModalOpen(false);
+    setDetailProduct(null);
+  };
 
   const content = useSiteContentBatch(
     ['coaching_subtitle', 'coaching_title', 'coaching_description'],
@@ -174,7 +187,10 @@ const Coaching = () => {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {products.map((product, i) => (
                   <AnimatedSection key={product.id} delay={i * 50}>
-                    <div className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card">
+                    <div 
+                      onClick={() => openDetailModal(product)}
+                      className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card cursor-pointer"
+                    >
                       {/* Thumbnail */}
                       {product.thumbnail_url ? (
                         <div className="aspect-video overflow-hidden">
@@ -202,7 +218,7 @@ const Coaching = () => {
                         <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors">
                           {product.title}
                         </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                        <p className="text-muted-foreground text-sm leading-relaxed flex-1 line-clamp-3">
                           {product.description}
                         </p>
 
@@ -216,23 +232,9 @@ const Coaching = () => {
                           <span className="font-heading font-bold text-2xl text-primary">
                             ₦{product.price.toLocaleString()}
                           </span>
-                          {product.booking_url ? (
-                            <a 
-                              href={product.booking_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
-                            >
-                              Book Now <ArrowRight className="w-4 h-4" />
-                            </a>
-                          ) : (
-                            <button 
-                              onClick={() => handleProductClick(product)}
-                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
-                            >
-                              Buy Now <ArrowRight className="w-4 h-4" />
-                            </button>
-                          )}
+                          <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                            View Details <ArrowRight className="w-4 h-4" />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -290,6 +292,14 @@ const Coaching = () => {
             </div>
           </div>
         )}
+
+        {/* Product Detail Modal */}
+        <CoachingProductModal 
+          product={detailProduct}
+          isOpen={isDetailModalOpen}
+          onClose={closeDetailModal}
+          onBuyNow={handleProductClick}
+        />
       </PageTransition>
     </Layout>
   );
