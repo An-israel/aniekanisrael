@@ -12,7 +12,8 @@ import {
   X,
   MessageSquare,
   GraduationCap,
-  FileText
+  FileText,
+  Award
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,7 @@ const navItems = [
   { path: '/admin/speaking', label: 'Speaking Events', icon: Mic2 },
   { path: '/admin/coaching', label: 'Coaching Products', icon: GraduationCap },
   { path: '/admin/resources', label: 'Resources', icon: BookOpen },
+  { path: '/admin/brands', label: 'Trusted Brands', icon: Award },
   { path: '/admin/images', label: 'Site Images', icon: Image },
   { path: '/admin/content', label: 'Website Copy', icon: FileText },
   { path: '/admin/messages', label: 'Messages', icon: MessageSquare },

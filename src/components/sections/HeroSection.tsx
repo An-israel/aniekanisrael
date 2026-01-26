@@ -3,10 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { useSiteImage } from '@/hooks/useSiteImage';
-import { useSiteContentBatch } from '@/hooks/useSiteContent';
+import { useSiteContentBatch, useSiteContent } from '@/hooks/useSiteContent';
 
 export function HeroSection() {
   const { image: heroImage } = useSiteImage('hero');
+  const siteLocation = useSiteContent('site_location', 'Enugu, Nigeria');
   
   const content = useSiteContentBatch([
     'hero_tagline',
@@ -64,7 +65,7 @@ export function HeroSection() {
 
               {/* Location tag - minimal */}
               <div className="absolute bottom-6 left-6 flex items-center gap-2 text-xs tracking-widest uppercase text-background bg-foreground px-3 py-2">
-                <span>Enugu, Nigeria</span>
+                <span>{siteLocation}</span>
               </div>
             </div>
           </AnimatedSection>
