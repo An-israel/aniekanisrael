@@ -22,9 +22,11 @@ interface ContentItem {
 const pages = [
   { id: 'home', label: 'Home Page' },
   { id: 'about', label: 'About Page' },
+  { id: 'services', label: 'Services Page' },
   { id: 'portfolio', label: 'Portfolio Page' },
   { id: 'speaking', label: 'Speaking Page' },
   { id: 'coaching', label: 'Coaching Page' },
+  { id: 'resources', label: 'Resources Page' },
   { id: 'contact', label: 'Contact Page' },
   { id: 'global', label: 'Global (Footer, etc.)' },
 ];
