@@ -151,7 +151,7 @@ const Portfolio = () => {
                           <img 
                             src={p.thumbnail_url} 
                             alt={p.title} 
-                            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" 
+                            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" 
                           />
                         ) : (
                           <ImagePlaceholder label={`Add ${p.title} Image`} aspectRatio="video" className="h-full" />

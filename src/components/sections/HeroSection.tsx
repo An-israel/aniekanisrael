@@ -64,7 +64,7 @@ export function HeroSection() {
 
               {/* Location tag - minimal */}
               <div className="absolute bottom-6 left-6 flex items-center gap-2 text-xs tracking-widest uppercase text-background bg-foreground px-3 py-2">
-                <span>Lagos, Nigeria</span>
+                <span>Enugu, Nigeria</span>
               </div>
             </div>
           </AnimatedSection>

@@ -34,8 +34,8 @@ export function Header() {
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         isScrolled
-          ? 'bg-background/95 backdrop-blur-xl py-4 border-b border-border/50'
-          : 'bg-transparent py-6'
+          ? 'bg-background/98 backdrop-blur-xl py-4 border-b border-border/50 shadow-sm'
+          : 'bg-background py-6'
       )}
     >
       <div className="section-container">
@@ -118,8 +118,8 @@ export function Header() {
         {/* Mobile Menu - Full screen overlay */}
         <div
           className={cn(
-            'lg:hidden fixed inset-0 top-[60px] bg-background z-40 transition-all duration-500',
-            isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+            'lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-background z-40 transition-all duration-500 overflow-y-auto',
+            isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
           )}
         >
           <div className="section-container py-12">
