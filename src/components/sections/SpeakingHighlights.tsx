@@ -5,6 +5,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
+import { SpeakingEventModal } from '@/components/speaking/SpeakingEventModal';
 
 interface SpeakingEvent {
   id: string;
@@ -20,6 +21,18 @@ interface SpeakingEvent {
 export function SpeakingHighlights() {
   const [events, setEvents] = useState<SpeakingEvent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState<SpeakingEvent | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openEventModal = (event: SpeakingEvent) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const closeEventModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
 
   useEffect(() => {
     fetchEvents();
@@ -85,7 +98,10 @@ export function SpeakingHighlights() {
           <div className="grid lg:grid-cols-2 gap-8">
             {events.map((event, index) => (
               <AnimatedSection key={event.id} delay={index * 150}>
-                <div className="group grid md:grid-cols-12 gap-6 border-t border-border pt-8">
+                <div 
+                  onClick={() => openEventModal(event)}
+                  className="group cursor-pointer grid md:grid-cols-12 gap-6 border-t border-border pt-8"
+                >
                   {/* Image */}
                   <div className="md:col-span-5">
                     {event.image_url ? (
@@ -129,27 +145,23 @@ export function SpeakingHighlights() {
                       </p>
                     )}
                     
-                    {event.registration_url ? (
-                      <a 
-                        href={event.registration_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-accent transition-colors duration-300"
-                      >
-                        Register Now 
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ) : (
-                      <span className="text-sm font-medium text-muted-foreground">
-                        Registration coming soon
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-accent transition-colors duration-300">
+                      View Details
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
                   </div>
                 </div>
               </AnimatedSection>
             ))}
           </div>
         )}
+
+        {/* Event Detail Modal */}
+        <SpeakingEventModal 
+          event={selectedEvent}
+          isOpen={isModalOpen}
+          onClose={closeEventModal}
+        />
       </div>
     </section>
   );

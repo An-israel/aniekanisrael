@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useSiteContentBatch } from '@/hooks/useSiteContent';
 import { PageTransition } from '@/components/layout/PageTransition';
+import { ResourceModal } from '@/components/resources/ResourceModal';
 
 interface Resource {
   id: string;
@@ -24,6 +25,18 @@ const Resources = () => {
   const [tab, setTab] = useState<'free' | 'premium'>('free');
   const [resources, setResources] = useState<Resource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openResourceModal = (resource: Resource) => {
+    setSelectedResource(resource);
+    setIsModalOpen(true);
+  };
+
+  const closeResourceModal = () => {
+    setIsModalOpen(false);
+    setSelectedResource(null);
+  };
 
   const content = useSiteContentBatch(
     ['resources_subtitle', 'resources_title', 'resources_description'],
@@ -113,7 +126,10 @@ const Resources = () => {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filteredResources.map((r, i) => (
                   <AnimatedSection key={r.id} delay={i * 50}>
-                    <div className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card">
+                    <div 
+                      onClick={() => openResourceModal(r)}
+                      className="group h-full flex flex-col border border-border hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 bg-card cursor-pointer"
+                    >
                       {r.thumbnail_url && (
                         <div className="aspect-video overflow-hidden">
                           <img 
@@ -141,27 +157,14 @@ const Resources = () => {
                         <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors">
                           {r.title}
                         </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                        <p className="text-sm text-muted-foreground leading-relaxed flex-1 line-clamp-3">
                           {r.description}
                         </p>
                         
                         <div className="mt-6 pt-6 border-t border-border">
-                          {r.download_url ? (
-                            <a 
-                              href={r.download_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
-                            >
-                              {tab === 'free' ? 'Download Free' : 'Get Access'} 
-                              <ArrowRight className="w-4 h-4" />
-                            </a>
-                          ) : (
-                            <button className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors">
-                              {tab === 'free' ? 'Download Free' : 'Get Access'}
-                              <ArrowRight className="w-4 h-4" />
-                            </button>
-                          )}
+                          <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                            View Details <ArrowRight className="w-4 h-4" />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -171,6 +174,13 @@ const Resources = () => {
             )}
           </div>
         </section>
+
+        {/* Resource Detail Modal */}
+        <ResourceModal 
+          resource={selectedResource}
+          isOpen={isModalOpen}
+          onClose={closeResourceModal}
+        />
       </PageTransition>
     </Layout>
   );
