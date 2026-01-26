@@ -52,8 +52,10 @@ const Speaking = () => {
     setIsLoading(false);
   };
 
-  const upcomingEvents = events.filter(e => e.is_upcoming);
-  const pastEvents = events.filter(e => !e.is_upcoming);
+  // Auto-detect upcoming vs past based on event_date
+  const today = new Date().toISOString().split('T')[0];
+  const upcomingEvents = events.filter(e => e.event_date >= today);
+  const pastEvents = events.filter(e => e.event_date < today);
 
   const formatDate = (dateString: string) => {
     try {

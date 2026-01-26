@@ -26,11 +26,12 @@ export function SpeakingHighlights() {
   }, []);
 
   const fetchEvents = async () => {
+    const today = new Date().toISOString().split('T')[0];
     const { data, error } = await supabase
       .from('speaking_events')
       .select('id, title, event_name, event_date, location, description, image_url, registration_url')
       .eq('is_published', true)
-      .eq('is_upcoming', true)
+      .gte('event_date', today) // Only fetch events today or in the future
       .order('event_date', { ascending: true })
       .limit(2);
 

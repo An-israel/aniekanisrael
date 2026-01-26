@@ -81,7 +81,7 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-6">Contact</h4>
             <div className="space-y-3 text-sm">
               <p className="text-foreground">aniekaneazy@gmail.com</p>
-              <p className="text-muted-foreground">Lagos, Nigeria</p>
+              <p className="text-muted-foreground">Enugu, Nigeria</p>
             </div>
             <p className="text-sm text-muted-foreground italic mt-8">
               "{content.footer_quote}"
