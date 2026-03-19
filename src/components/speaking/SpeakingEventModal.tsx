@@ -126,7 +126,8 @@ export function SpeakingEventModal({ event, isOpen, onClose }: SpeakingEventModa
           )}
 
           {/* CTA Footer */}
-          <div className="px-6 py-6 bg-background">
+          <div className="px-6 py-6 bg-background space-y-4">
+            <ShareButton title={event.title} text={`Check out "${event.title}" at ${event.event_name}`} />
             {isUpcoming && event.registration_url ? (
               <a
                 href={event.registration_url}
