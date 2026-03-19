@@ -22,6 +22,7 @@ import AdminImages from "./pages/admin/AdminImages";
 import AdminMessages from "./pages/admin/AdminMessages";
 import AdminContent from "./pages/admin/AdminContent";
 import AdminBrands from "./pages/admin/AdminBrands";
+import AdminWebProjects from "./pages/admin/AdminWebProjects";
 
 const queryClient = new QueryClient();
 
