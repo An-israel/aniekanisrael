@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
-import { X, Clock, ExternalLink, ShoppingCart } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { X, Clock, ExternalLink, ShoppingCart, Share2, Copy, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 interface CoachingProduct {
   id: string;
