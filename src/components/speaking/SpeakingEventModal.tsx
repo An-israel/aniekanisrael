@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
-import { X, MapPin, Calendar, ExternalLink } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { X, MapPin, Calendar, ExternalLink, Share2, Copy, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { format } from 'date-fns';
 
 interface SpeakingEvent {
