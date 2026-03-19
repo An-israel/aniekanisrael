@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
-import { useSiteImage } from '@/hooks/useSiteImage';
 import { useSiteContentBatch, useSiteContent } from '@/hooks/useSiteContent';
 
 export function HeroSection() {
