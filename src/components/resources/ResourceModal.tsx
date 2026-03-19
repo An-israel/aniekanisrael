@@ -131,7 +131,8 @@ export function ResourceModal({ resource, isOpen, onClose }: ResourceModalProps)
           </div>
 
           {/* CTA Footer */}
-          <div className="px-6 py-6 bg-background">
+          <div className="px-6 py-6 bg-background space-y-4">
+            <ShareButton title={resource.title} text={`Check out "${resource.title}" resource`} />
             {resource.download_url ? (
               <a
                 href={resource.download_url}

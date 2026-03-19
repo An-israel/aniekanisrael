@@ -37,41 +37,9 @@ export function HeroSection() {
       }} />
 
       <div className="section-container relative z-10 py-32">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Image - Magazine style */}
-          <AnimatedSection animation="fade-up" className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative">
-              {/* Premium frame effect */}
-              <div className="absolute -inset-3 border border-foreground/10" />
-              <div className="absolute -inset-6 border border-foreground/5" />
-              
-              {heroImage?.image_url ? (
-                <div className="relative overflow-hidden bg-muted">
-                  <img
-                    src={heroImage.image_url}
-                    alt={heroImage.alt_text || content.hero_name}
-                    className="w-full aspect-[4/5] object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
-                  />
-                  {/* Subtle overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent" />
-                </div>
-              ) : (
-                <ImagePlaceholder
-                  label="Upload Professional Photo"
-                  aspectRatio="portrait"
-                  className="w-full"
-                />
-              )}
-
-              {/* Location tag - minimal */}
-              <div className="absolute bottom-6 left-6 flex items-center gap-2 text-xs tracking-widest uppercase text-background bg-foreground px-3 py-2">
-                <span>{siteLocation}</span>
-              </div>
-            </div>
-          </AnimatedSection>
-
+        <div className="max-w-3xl mx-auto text-center">
           {/* Content - Editorial style */}
-          <div className="lg:col-span-7 order-1 lg:order-2 lg:pl-8">
+          <div>
             <AnimatedSection animation="fade-up">
               <span className="editorial-subtitle mb-8 block">
                 {content.hero_tagline}

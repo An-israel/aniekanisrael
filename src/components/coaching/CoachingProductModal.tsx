@@ -159,7 +159,8 @@ export function CoachingProductModal({ product, isOpen, onClose, onBuyNow }: Coa
           </div>
 
           {/* CTA Footer */}
-          <div className="px-6 py-6 bg-background">
+          <div className="px-6 py-6 bg-background space-y-4">
+            <ShareButton title={product.title} text={`Check out "${product.title}" coaching product`} />
             {product.booking_url ? (
               <a
                 href={product.booking_url}

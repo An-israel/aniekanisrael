@@ -22,6 +22,33 @@ interface SpeakingEventModalProps {
   onClose: () => void;
 }
 
+function ShareButton({ title, text }: { title: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {}
+    } else {
+      await navigator.clipboard.writeText(`${text} - ${url}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleShare}
+      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border border-border font-medium hover:bg-muted transition-colors text-sm"
+    >
+      {copied ? <Check className="w-4 h-4 text-green-500" /> : <Share2 className="w-4 h-4" />}
+      {copied ? 'Link Copied!' : 'Share This Event'}
+    </button>
+  );
+}
+
 export function SpeakingEventModal({ event, isOpen, onClose }: SpeakingEventModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
