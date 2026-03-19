@@ -22,6 +22,7 @@ import AdminImages from "./pages/admin/AdminImages";
 import AdminMessages from "./pages/admin/AdminMessages";
 import AdminContent from "./pages/admin/AdminContent";
 import AdminBrands from "./pages/admin/AdminBrands";
+import AdminWebProjects from "./pages/admin/AdminWebProjects";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/admin/messages" element={<AdminMessages />} />
           <Route path="/admin/content" element={<AdminContent />} />
           <Route path="/admin/brands" element={<AdminBrands />} />
+          <Route path="/admin/web-projects" element={<AdminWebProjects />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
