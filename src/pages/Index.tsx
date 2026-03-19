@@ -18,6 +18,7 @@ const Index = () => {
         <AboutPreview />
         <ServicesSection />
         <FeaturedWork />
+        <WebProjectsSection />
         <SpeakingHighlights />
         <CTASection />
       </PageTransition>
