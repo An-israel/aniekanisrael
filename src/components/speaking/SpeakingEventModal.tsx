@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
-import { X, MapPin, Calendar, ExternalLink } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { X, MapPin, Calendar, ExternalLink, Share2, Copy, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { format } from 'date-fns';
 
 interface SpeakingEvent {
@@ -20,6 +20,33 @@ interface SpeakingEventModalProps {
   event: SpeakingEvent | null;
   isOpen: boolean;
   onClose: () => void;
+}
+
+function ShareButton({ title, text }: { title: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {}
+    } else {
+      await navigator.clipboard.writeText(`${text} - ${url}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleShare}
+      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border border-border font-medium hover:bg-muted transition-colors text-sm"
+    >
+      {copied ? <Check className="w-4 h-4 text-green-500" /> : <Share2 className="w-4 h-4" />}
+      {copied ? 'Link Copied!' : 'Share This Event'}
+    </button>
+  );
 }
 
 export function SpeakingEventModal({ event, isOpen, onClose }: SpeakingEventModalProps) {
@@ -126,7 +153,8 @@ export function SpeakingEventModal({ event, isOpen, onClose }: SpeakingEventModa
           )}
 
           {/* CTA Footer */}
-          <div className="px-6 py-6 bg-background">
+          <div className="px-6 py-6 bg-background space-y-4">
+            <ShareButton title={event.title} text={`Check out "${event.title}" at ${event.event_name}`} />
             {isUpcoming && event.registration_url ? (
               <a
                 href={event.registration_url}

@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Badge } from '@/components/ui/badge';
-import { X, Clock, ExternalLink, ShoppingCart } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { X, Clock, ExternalLink, ShoppingCart, Share2, Copy, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 interface CoachingProduct {
   id: string;
@@ -39,6 +39,33 @@ const productTypeIcons: Record<string, string> = {
   'ebook': '📚',
   'group_coaching': '👥',
 };
+
+function ShareButton({ title, text }: { title: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {}
+    } else {
+      await navigator.clipboard.writeText(`${text} - ${url}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleShare}
+      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border border-border font-medium hover:bg-muted transition-colors text-sm"
+    >
+      {copied ? <Check className="w-4 h-4 text-green-500" /> : <Share2 className="w-4 h-4" />}
+      {copied ? 'Link Copied!' : 'Share This Product'}
+    </button>
+  );
+}
 
 export function CoachingProductModal({ product, isOpen, onClose, onBuyNow }: CoachingProductModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -132,7 +159,8 @@ export function CoachingProductModal({ product, isOpen, onClose, onBuyNow }: Coa
           </div>
 
           {/* CTA Footer */}
-          <div className="px-6 py-6 bg-background">
+          <div className="px-6 py-6 bg-background space-y-4">
+            <ShareButton title={product.title} text={`Check out "${product.title}" coaching product`} />
             {product.booking_url ? (
               <a
                 href={product.booking_url}
