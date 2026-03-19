@@ -51,6 +51,7 @@ const App = () => (
           <Route path="/admin/messages" element={<AdminMessages />} />
           <Route path="/admin/content" element={<AdminContent />} />
           <Route path="/admin/brands" element={<AdminBrands />} />
+          <Route path="/admin/web-projects" element={<AdminWebProjects />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

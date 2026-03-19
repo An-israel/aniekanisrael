@@ -26,6 +26,7 @@ interface AdminLayoutProps {
 const navItems = [
   { path: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/admin/portfolio', label: 'Portfolio', icon: Briefcase },
+  { path: '/admin/web-projects', label: 'Web Projects', icon: Globe2 },
   { path: '/admin/speaking', label: 'Speaking Events', icon: Mic2 },
   { path: '/admin/coaching', label: 'Coaching Products', icon: GraduationCap },
   { path: '/admin/resources', label: 'Resources', icon: BookOpen },
