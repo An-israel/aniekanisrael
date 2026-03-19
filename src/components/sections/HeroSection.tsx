@@ -4,7 +4,6 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { useSiteContentBatch, useSiteContent } from '@/hooks/useSiteContent';
 
 export function HeroSection() {
-  const { image: heroImage } = useSiteImage('hero');
   const siteLocation = useSiteContent('site_location', 'Enugu, Nigeria');
   
   const content = useSiteContentBatch([
