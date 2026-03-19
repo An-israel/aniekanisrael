@@ -34,65 +34,61 @@ export function HeroSection() {
       }} />
 
       <div className="section-container relative z-10 py-32">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* Content - Editorial style */}
-          <div>
-            <AnimatedSection animation="fade-up">
-              <span className="editorial-subtitle mb-8 block">
-                {content.hero_tagline}
-              </span>
-            </AnimatedSection>
+        <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
+          <AnimatedSection animation="fade-up">
+            <span className="editorial-subtitle mb-10 block">
+              {content.hero_tagline}
+            </span>
+          </AnimatedSection>
 
-            <AnimatedSection animation="fade-up" delay={100}>
-              <h1 className="text-display font-heading font-bold text-foreground mb-6">
-                {firstName}
-                <br />
-                <span className="text-accent">{lastName}</span>
-              </h1>
-            </AnimatedSection>
+          <AnimatedSection animation="fade-up" delay={100}>
+            <h1 className="text-display font-heading font-bold text-foreground mb-8">
+              {firstName}
+              <br />
+              <span className="text-accent">{lastName}</span>
+            </h1>
+          </AnimatedSection>
 
-            <AnimatedSection animation="fade-up" delay={200}>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-lg mb-10 editorial-spacing">
-                {content.hero_description}
-              </p>
-            </AnimatedSection>
+          <AnimatedSection animation="fade-up" delay={200}>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto mb-12 editorial-spacing">
+              {content.hero_description}
+            </p>
+          </AnimatedSection>
 
-            <AnimatedSection animation="fade-up" delay={300}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  to="/contact"
-                  className="btn-primary inline-flex items-center justify-center gap-3 group"
-                >
-                  {content.hero_cta_primary}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </Link>
-                <Link
-                  to="/portfolio"
-                  className="btn-outline inline-flex items-center justify-center gap-3"
-                >
-                  {content.hero_cta_secondary}
-                </Link>
+          <AnimatedSection animation="fade-up" delay={300}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="btn-primary inline-flex items-center justify-center gap-3 group"
+              >
+                {content.hero_cta_primary}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              </Link>
+              <Link
+                to="/portfolio"
+                className="btn-outline inline-flex items-center justify-center gap-3"
+              >
+                {content.hero_cta_secondary}
+              </Link>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection animation="fade-up" delay={400}>
+            <div className="flex items-center justify-center gap-12 sm:gap-16 mt-16 pt-8 border-t border-border w-full">
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">5+</div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Years</div>
               </div>
-            </AnimatedSection>
-
-            {/* Stats - Minimal */}
-            <AnimatedSection animation="fade-up" delay={400}>
-              <div className="flex gap-12 mt-16 pt-8 border-t border-border">
-                <div>
-                  <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">5+</div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Years</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">1000+</div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Lives Impacted</div>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">20+</div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Speaking Events</div>
-                </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">1000+</div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Lives Impacted</div>
               </div>
-            </AnimatedSection>
-          </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">20+</div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">Speaking Events</div>
+              </div>
+            </div>
+          </AnimatedSection>
         </div>
       </div>
 
