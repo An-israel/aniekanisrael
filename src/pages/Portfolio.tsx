@@ -4,6 +4,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { PortfolioDetailModal } from '@/components/portfolio/PortfolioDetailModal';
+import { WebProjectsSection } from '@/components/sections/WebProjectsSection';
 import { cn } from '@/lib/utils';
 import { Eye, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
