@@ -246,37 +246,74 @@ export default function AdminWebProjects() {
             No web projects yet. Click "Add Project" to get started.
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <div key={project.id} className="bg-card border border-border rounded-xl overflow-hidden group">
-                <BrowserMockup
-                  url={project.live_url}
-                  screenshotUrl={project.screenshot_url}
-                  className="rounded-none border-0"
-                />
-                <div className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-heading font-bold text-foreground">{project.title}</h3>
-                      <span className="text-xs px-2 py-0.5 bg-accent/10 text-accent rounded-full">
-                        {project.category}
-                      </span>
-                    </div>
+          <div className="space-y-3">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                draggable
+                onDragStart={(e) => {
+                  e.dataTransfer.setData('text/plain', index.toString());
+                  e.currentTarget.classList.add('opacity-50');
+                }}
+                onDragEnd={(e) => {
+                  e.currentTarget.classList.remove('opacity-50');
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.currentTarget.classList.add('ring-2', 'ring-accent');
+                }}
+                onDragLeave={(e) => {
+                  e.currentTarget.classList.remove('ring-2', 'ring-accent');
+                }}
+                onDrop={async (e) => {
+                  e.preventDefault();
+                  e.currentTarget.classList.remove('ring-2', 'ring-accent');
+                  const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
+                  const toIndex = index;
+                  if (fromIndex === toIndex) return;
+                  const reordered = [...projects];
+                  const [moved] = reordered.splice(fromIndex, 1);
+                  reordered.splice(toIndex, 0, moved);
+                  setProjects(reordered);
+                  // Persist new order
+                  await Promise.all(
+                    reordered.map((p, i) =>
+                      supabase.from('web_projects').update({ display_order: i }).eq('id', p.id)
+                    )
+                  );
+                  toast({ title: 'Order updated' });
+                }}
+                className="flex items-center gap-4 bg-card border border-border rounded-xl p-4 cursor-grab active:cursor-grabbing transition-all"
+              >
+                <GripVertical className="w-5 h-5 text-muted-foreground shrink-0" />
+                <div className="w-48 shrink-0">
+                  <BrowserMockup
+                    url={project.live_url}
+                    screenshotUrl={project.screenshot_url}
+                    className="rounded-lg border-0"
+                  />
+                </div>
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-heading font-bold text-foreground truncate">{project.title}</h3>
                     {project.is_featured && (
                       <span className="text-xs px-2 py-0.5 bg-accent text-accent-foreground rounded-full whitespace-nowrap">
                         Featured
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
-                  <div className="flex gap-2">
-                    <Button size="sm" variant="outline" onClick={() => handleEdit(project)} className="gap-1.5">
-                      <Pencil className="w-3.5 h-3.5" /> Edit
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => handleDelete(project.id)} className="gap-1.5 text-destructive hover:text-destructive">
-                      <Trash2 className="w-3.5 h-3.5" /> Delete
-                    </Button>
-                  </div>
+                  <span className="text-xs px-2 py-0.5 bg-accent/10 text-accent rounded-full inline-block">
+                    {project.category}
+                  </span>
+                  <p className="text-sm text-muted-foreground line-clamp-1">{project.description}</p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <Button size="sm" variant="outline" onClick={() => handleEdit(project)} className="gap-1.5">
+                    <Pencil className="w-3.5 h-3.5" /> Edit
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => handleDelete(project.id)} className="gap-1.5 text-destructive hover:text-destructive">
+                    <Trash2 className="w-3.5 h-3.5" /> Delete
+                  </Button>
                 </div>
               </div>
             ))}

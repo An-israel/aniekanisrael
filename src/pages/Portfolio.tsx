@@ -180,6 +180,9 @@ const Portfolio = () => {
           </div>
         </section>
 
+        {/* Web Projects Section */}
+        <WebProjectsSection />
+
         {/* Project Detail Modal */}
         <PortfolioDetailModal 
           project={selectedProject} 
