@@ -25,8 +25,16 @@ interface WebProject {
 
 const categories = ['Brand Identity', 'Web Design', 'Landing Page', 'E-commerce', 'Other'];
 
+const ensureProtocol = (url: string) => {
+  if (!url) return url;
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    return `https://${url}`;
+  }
+  return url;
+};
+
 const getScreenshotUrl = (url: string) => {
-  return `https://image.thum.io/get/width/1280/${url}`;
+  return `https://image.thum.io/get/width/1280/${ensureProtocol(url)}`;
 };
 
 export default function AdminWebProjects() {
