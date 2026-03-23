@@ -69,8 +69,9 @@ export default function AdminWebProjects() {
   };
 
   const handleUrlPaste = useCallback((url: string) => {
-    setLiveUrl(url);
-    if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
+    const normalizedUrl = ensureProtocol(url.trim());
+    setLiveUrl(normalizedUrl);
+    if (!normalizedUrl) {
       setScreenshotUrl(null);
       return;
     }
