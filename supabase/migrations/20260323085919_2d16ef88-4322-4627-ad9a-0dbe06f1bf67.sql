@@ -1,0 +1,1 @@
+UPDATE web_projects SET live_url = 'https://' || live_url, screenshot_url = 'https://image.thum.io/get/width/1280/https://' || live_url WHERE live_url NOT LIKE 'http%';
