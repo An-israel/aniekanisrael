@@ -101,7 +101,7 @@ export function WebProjectsSection() {
                         asChild
                         className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
                       >
-                        <a href={project.live_url} target="_blank" rel="noopener noreferrer">
+                        <a href={ensureProtocol(project.live_url)} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="w-4 h-4" />
                           View Live Site
                         </a>
